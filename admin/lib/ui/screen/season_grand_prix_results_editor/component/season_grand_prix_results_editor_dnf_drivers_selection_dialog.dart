@@ -30,22 +30,19 @@ class SeasonGrandPrixResultsEditorDnfDriversSelectionDialog
         surfaceTintColor: context.colorScheme.surfaceContainerHighest,
       ),
       body: SafeArea(
-        child:
-            allDrivers != null
-                ? Column(
-                  children: [
-                    Container(
-                      color: context.colorScheme.surfaceContainerHighest,
-                      width: double.infinity,
-                      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-                      child: const _SelectedDrivers(),
-                    ),
-                    Expanded(
-                      child: _ListOfDriversToSelect(drivers: allDrivers),
-                    ),
-                  ],
-                )
-                : const _NoDriversInfo(),
+        child: allDrivers != null
+            ? Column(
+                children: [
+                  Container(
+                    color: context.colorScheme.surfaceContainerHighest,
+                    width: double.infinity,
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                    child: const _SelectedDrivers(),
+                  ),
+                  Expanded(child: _ListOfDriversToSelect(drivers: allDrivers)),
+                ],
+              )
+            : const _NoDriversInfo(),
       ),
     );
   }
@@ -81,10 +78,9 @@ class _SelectedDrivers extends StatelessWidget {
                     height: 24,
                     width: 24,
                     child: IconButton(
-                      onPressed:
-                          () => context
-                              .read<SeasonGrandPrixResultsEditorCubit>()
-                              .onDnfDriverRemoved(driver.seasonDriverId),
+                      onPressed: () => context
+                          .read<SeasonGrandPrixResultsEditorCubit>()
+                          .onDnfDriverRemoved(driver.seasonDriverId),
                       iconSize: 16,
                       padding: EdgeInsets.zero,
                       icon: const Icon(Icons.close),
@@ -126,10 +122,9 @@ class _ListOfDriversToSelect extends StatelessWidget {
                 .map(
                   (DriverDetails driver) => _DriverItem(
                     driver: driver,
-                    onTap:
-                        () => context
-                            .read<SeasonGrandPrixResultsEditorCubit>()
-                            .onDnfDriverSelected(driver.seasonDriverId),
+                    onTap: () => context
+                        .read<SeasonGrandPrixResultsEditorCubit>()
+                        .onDnfDriverSelected(driver.seasonDriverId),
                   ),
                 )
                 .toList()

@@ -8,7 +8,6 @@ class SeasonGrandPrixBetPreviewStatusService {
     null => BetStatus.pending,
     0 => BetStatus.loss,
     > 0 => BetStatus.win,
-    _ =>
-      throw '[SeasonGrandPrixBetPreviewStatusService] Points cannot be negative',
+    _ => throw '[SeasonGrandPrixBetPreviewStatusService] Points cannot be negative',
   };
 }

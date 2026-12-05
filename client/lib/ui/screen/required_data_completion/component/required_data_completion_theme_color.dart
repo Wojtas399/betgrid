@@ -40,8 +40,8 @@ class _Colors extends StatelessWidget {
 
     return ThemePrimaryColorSelection(
       selectedColor: selectedThemePrimaryColor,
-      onColorSelected:
-          (ThemePrimaryColor color) => _onColorSelected(color, context),
+      onColorSelected: (ThemePrimaryColor color) =>
+          _onColorSelected(color, context),
     );
   }
 }

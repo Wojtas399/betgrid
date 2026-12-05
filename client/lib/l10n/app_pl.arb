@@ -81,6 +81,7 @@
     "signInScreenTitle": "Logowanie",
     "signInScreenInfo": "Logowanie do aplikacji jest możliwe tylko z wykorzystaniem konta Google",
     "signInScreenSignInButtonLabel": "Zaloguj",
+    "signInScreenSignInFailure": "Nie udało się zalogować. Spróbuj ponownie.",
     "@__________STATS__________": {},
     "statsScreenTitle": "Statystyki",
     "statsGrouped": "Grupowe",

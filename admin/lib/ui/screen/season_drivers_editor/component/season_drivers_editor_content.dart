@@ -27,8 +27,10 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   Future<void> _addTeamToSeason(BuildContext context) async {
-    final int? selectedSeason =
-        context.read<SeasonDriversEditorCubit>().state.selectedSeason;
+    final int? selectedSeason = context
+        .read<SeasonDriversEditorCubit>()
+        .state
+        .selectedSeason;
     if (selectedSeason == null) return;
     getIt<DialogService>().showFullScreenDialog(
       NewSeasonDriverDialog(season: selectedSeason),
@@ -45,10 +47,9 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
       title: Text(context.str.seasonDriversEditorScreenTitle),
       actions: [
         IconButton(
-          onPressed:
-              areThereOtherDriversToAdd == true
-                  ? () => _addTeamToSeason(context)
-                  : null,
+          onPressed: areThereOtherDriversToAdd == true
+              ? () => _addTeamToSeason(context)
+              : null,
           icon: const Icon(Icons.add),
         ),
       ],
@@ -68,20 +69,20 @@ class _Body extends StatelessWidget {
     return cubitStatus.isInitial
         ? const Center(child: CircularProgressIndicator())
         : SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 24),
-            child: Column(
-              children: [
-                const SeasonDriversEditorSeasonSelection(),
-                const GapVertical24(),
-                if (cubitStatus.isChangingSeason)
-                  const CircularProgressIndicator()
-                else
-                  const SeasonDriversEditorListOfSeasonDrivers(),
-                const GapVertical32(),
-              ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              child: Column(
+                children: [
+                  const SeasonDriversEditorSeasonSelection(),
+                  const GapVertical24(),
+                  if (cubitStatus.isChangingSeason)
+                    const CircularProgressIndicator()
+                  else
+                    const SeasonDriversEditorListOfSeasonDrivers(),
+                  const GapVertical32(),
+                ],
+              ),
             ),
-          ),
-        );
+          );
   }
 }

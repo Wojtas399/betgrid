@@ -4,9 +4,8 @@ import 'package:collection/collection.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
 class FirebaseAvatarService {
-  Reference _getAvatarRef(String userId) => FirebaseStorage.instance.ref(
-        'Avatars/$userId.jpg',
-      );
+  Reference _getAvatarRef(String userId) =>
+      FirebaseStorage.instance.ref('Avatars/$userId.jpg');
 
   Future<String?> fetchUrlForUser(String userId) async {
     return await _doesUserAvatarExists(userId)

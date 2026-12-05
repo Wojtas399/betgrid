@@ -37,13 +37,13 @@ class CustomColors extends ThemeExtension<CustomColors> {
   @override
   ThemeExtension<CustomColors> lerp(CustomColors? other, double t) =>
       other is! CustomColors
-          ? this
-          : CustomColors(
-            p1: Color.lerp(p1, other.p1, t),
-            p2: Color.lerp(p2, other.p2, t),
-            p3: Color.lerp(p3, other.p3, t),
-            fastestLap: Color.lerp(fastestLap, other.fastestLap, t),
-            win: Color.lerp(win, other.win, t),
-            loss: Color.lerp(loss, other.loss, t),
-          );
+      ? this
+      : CustomColors(
+          p1: Color.lerp(p1, other.p1, t),
+          p2: Color.lerp(p2, other.p2, t),
+          p3: Color.lerp(p3, other.p3, t),
+          fastestLap: Color.lerp(fastestLap, other.fastestLap, t),
+          win: Color.lerp(win, other.win, t),
+          loss: Color.lerp(loss, other.loss, t),
+        );
 }

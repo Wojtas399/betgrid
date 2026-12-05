@@ -13,8 +13,9 @@ class SeasonGrandPrixBetPreviewContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final SeasonGrandPrixBetState state =
-        context.read<SeasonGrandPrixBetCubit>().state;
+    final SeasonGrandPrixBetState state = context
+        .read<SeasonGrandPrixBetCubit>()
+        .state;
 
     int? season;
     String? seasonGrandPrixId;
@@ -27,19 +28,18 @@ class SeasonGrandPrixBetPreviewContent extends StatelessWidget {
 
     return season != null && seasonGrandPrixId != null && playerId != null
         ? BlocProvider(
-          create:
-              (_) => getIt<SeasonGrandPrixBetPreviewCubit>(
-                param1: SeasonGrandPrixBetPreviewCubitParams(
-                  season: season!,
-                  seasonGrandPrixId: seasonGrandPrixId!,
-                  playerId: playerId!,
-                ),
-              )..initialize(),
-          child: const Scaffold(
-            appBar: SeasonGrandPrixBetPreviewAppBar(),
-            body: SafeArea(child: SeasonGrandPrixBetPreviewBody()),
-          ),
-        )
+            create: (_) => getIt<SeasonGrandPrixBetPreviewCubit>(
+              param1: SeasonGrandPrixBetPreviewCubitParams(
+                season: season!,
+                seasonGrandPrixId: seasonGrandPrixId!,
+                playerId: playerId!,
+              ),
+            )..initialize(),
+            child: const Scaffold(
+              appBar: SeasonGrandPrixBetPreviewAppBar(),
+              body: SafeArea(child: SeasonGrandPrixBetPreviewBody()),
+            ),
+          )
         : const Placeholder();
   }
 }

@@ -64,14 +64,12 @@ class SeasonTeamsEditorCubit extends Cubit<SeasonTeamsEditorState> {
   Future<void> deleteTeamFromSeason(String teamId) async {
     assert(teamId.isNotEmpty && state.selectedSeason != null);
     emit(state.copyWith(status: SeasonTeamsEditorStateStatus.loading));
-    final List<SeasonTeam> allTeamsFromSeason =
-        await _seasonTeamRepository
-            .getAllFromSeason(state.selectedSeason!)
-            .first;
-    final String idOfSeasonTeamToDelete =
-        allTeamsFromSeason
-            .firstWhere((seasonTeam) => seasonTeam.id == teamId)
-            .id;
+    final List<SeasonTeam> allTeamsFromSeason = await _seasonTeamRepository
+        .getAllFromSeason(state.selectedSeason!)
+        .first;
+    final String idOfSeasonTeamToDelete = allTeamsFromSeason
+        .firstWhere((seasonTeam) => seasonTeam.id == teamId)
+        .id;
     await _seasonTeamRepository.delete(
       season: state.selectedSeason!,
       seasonTeamId: idOfSeasonTeamToDelete,

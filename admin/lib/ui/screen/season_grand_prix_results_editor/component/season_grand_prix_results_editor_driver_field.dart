@@ -27,14 +27,14 @@ class SeasonGrandPrixResultsEditorDriverField extends StatelessWidget {
     children: [
       label != null
           ? Expanded(
-            flex: 1,
-            child: LabelLarge(
-              label!,
-              textAlign: TextAlign.center,
-              fontWeight: FontWeight.bold,
-              color: labelColor,
-            ),
-          )
+              flex: 1,
+              child: LabelLarge(
+                label!,
+                textAlign: TextAlign.center,
+                fontWeight: FontWeight.bold,
+                color: labelColor,
+              ),
+            )
           : const SizedBox(width: 8),
       Expanded(
         flex: 5,

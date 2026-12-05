@@ -17,18 +17,17 @@ class ThemePrimaryColorSelection extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children:
-        ThemePrimaryColor.values
-            .map(
-              (ThemePrimaryColor color) => _ColorItem(
-                isSelected: selectedColor == color,
-                color: color.toMaterialColor,
-                onPressed: () {
-                  onColorSelected(color);
-                },
-              ),
-            )
-            .toList(),
+    children: ThemePrimaryColor.values
+        .map(
+          (ThemePrimaryColor color) => _ColorItem(
+            isSelected: selectedColor == color,
+            color: color.toMaterialColor,
+            onPressed: () {
+              onColorSelected(color);
+            },
+          ),
+        )
+        .toList(),
   );
 }
 
@@ -53,10 +52,9 @@ class _ColorItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         shape: BoxShape.circle,
-        border:
-            isSelected
-                ? Border.all(color: context.colorScheme.onSurface, width: 2.0)
-                : null,
+        border: isSelected
+            ? Border.all(color: context.colorScheme.onSurface, width: 2.0)
+            : null,
       ),
       child: FilledButton(
         onPressed: onPressed,

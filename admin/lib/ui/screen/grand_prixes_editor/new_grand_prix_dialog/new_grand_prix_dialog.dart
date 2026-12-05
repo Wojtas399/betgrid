@@ -43,8 +43,8 @@ class _CubitStatusListener extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocListener<NewGrandPrixDialogCubit, NewGrandPrixDialogState>(
-      listenWhen:
-          (prevState, currState) => prevState.status != currState.status,
+      listenWhen: (prevState, currState) =>
+          prevState.status != currState.status,
       listener: _onStatusChanged,
       child: child,
     );

@@ -128,25 +128,24 @@ class SeasonGrandPrixBetsCubit extends Cubit<SeasonGrandPrixBetsState> {
     List<GrandPrixWithPoints> sortedGrandPrixesWithPoints,
     DateTime nowDateTime,
   ) {
-    final sortedGrandPrixesWithStatus =
-        sortedGrandPrixesWithPoints
-            .map(
-              (gp) => SeasonGrandPrixItemParams(
-                status: _gpStatusService.defineStatusForGp(
-                  gpStartDateTime: gp.startDate,
-                  gpEndDateTime: gp.endDate,
-                  now: nowDateTime,
-                ),
-                seasonGrandPrixId: gp.seasonGrandPrixId,
-                grandPrixName: gp.name,
-                countryAlpha2Code: gp.countryAlpha2Code,
-                roundNumber: gp.roundNumber,
-                startDate: gp.startDate,
-                endDate: gp.endDate,
-                betPoints: gp.points,
-              ),
-            )
-            .toList();
+    final sortedGrandPrixesWithStatus = sortedGrandPrixesWithPoints
+        .map(
+          (gp) => SeasonGrandPrixItemParams(
+            status: _gpStatusService.defineStatusForGp(
+              gpStartDateTime: gp.startDate,
+              gpEndDateTime: gp.endDate,
+              now: nowDateTime,
+            ),
+            seasonGrandPrixId: gp.seasonGrandPrixId,
+            grandPrixName: gp.name,
+            countryAlpha2Code: gp.countryAlpha2Code,
+            roundNumber: gp.roundNumber,
+            startDate: gp.startDate,
+            endDate: gp.endDate,
+            betPoints: gp.points,
+          ),
+        )
+        .toList();
     final nextGp = sortedGrandPrixesWithStatus.firstWhereOrNull(
       (gp) => gp.status is SeasonGrandPrixStatusUpcoming,
     );

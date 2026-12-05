@@ -9,16 +9,15 @@ class UserStatsPointsForDriverDto {
 
   factory UserStatsPointsForDriverDto.fromFirestore({
     required Map<String, dynamic> json,
-  }) =>
-      UserStatsPointsForDriverDto(
-        seasonDriverId: json[UserStatsPointsForDriverFields.seasonDriverId],
-        points: json[UserStatsPointsForDriverFields.points],
-      );
+  }) => UserStatsPointsForDriverDto(
+    seasonDriverId: json[UserStatsPointsForDriverFields.seasonDriverId],
+    points: json[UserStatsPointsForDriverFields.points],
+  );
 
   Map<String, dynamic> toFirestore() => {
-        UserStatsPointsForDriverFields.seasonDriverId: seasonDriverId,
-        UserStatsPointsForDriverFields.points: points,
-      };
+    UserStatsPointsForDriverFields.seasonDriverId: seasonDriverId,
+    UserStatsPointsForDriverFields.points: points,
+  };
 }
 
 class UserStatsPointsForDriverFields {

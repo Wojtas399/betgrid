@@ -17,9 +17,8 @@ class NewSeasonDriverDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create:
-          (_) =>
-              getIt<NewSeasonDriverDialogCubit>(param1: season)..initialize(),
+      create: (_) =>
+          getIt<NewSeasonDriverDialogCubit>(param1: season)..initialize(),
       child: const _CubitStatusListener(child: NewSeasonDriverDialogContent()),
     );
   }
@@ -50,8 +49,8 @@ class _CubitStatusListener extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocListener<NewSeasonDriverDialogCubit, NewSeasonDriverDialogState>(
-      listenWhen:
-          (prevState, currState) => prevState.status != currState.status,
+      listenWhen: (prevState, currState) =>
+          prevState.status != currState.status,
       listener: _onStatusChanged,
       child: child,
     );

@@ -30,12 +30,12 @@ class GetGrandPrixesWithPointsUseCase {
         .switchMap(
           (List<SeasonGrandPrix> grandPrixesFromSeason) =>
               grandPrixesFromSeason.isEmpty
-                  ? Stream.value([])
-                  : _getPointsForEachGrandPrix(
-                    playerId,
-                    season,
-                    grandPrixesFromSeason,
-                  ),
+              ? Stream.value([])
+              : _getPointsForEachGrandPrix(
+                  playerId,
+                  season,
+                  grandPrixesFromSeason,
+                ),
         );
   }
 
@@ -69,18 +69,17 @@ class GetGrandPrixesWithPointsUseCase {
       (
         GrandPrixBasicInfo? grandPrix,
         SeasonGrandPrixBetPoints? seasonGrandPrixBetPoints,
-      ) =>
-          grandPrix != null
-              ? GrandPrixWithPoints(
-                seasonGrandPrixId: seasonGrandPrix.id,
-                name: grandPrix.name,
-                countryAlpha2Code: grandPrix.countryAlpha2Code,
-                roundNumber: seasonGrandPrix.roundNumber,
-                startDate: seasonGrandPrix.startDate,
-                endDate: seasonGrandPrix.endDate,
-                points: seasonGrandPrixBetPoints?.totalPoints,
-              )
-              : null,
+      ) => grandPrix != null
+          ? GrandPrixWithPoints(
+              seasonGrandPrixId: seasonGrandPrix.id,
+              name: grandPrix.name,
+              countryAlpha2Code: grandPrix.countryAlpha2Code,
+              roundNumber: seasonGrandPrix.roundNumber,
+              startDate: seasonGrandPrix.startDate,
+              endDate: seasonGrandPrix.endDate,
+              points: seasonGrandPrixBetPoints?.totalPoints,
+            )
+          : null,
     );
   }
 }

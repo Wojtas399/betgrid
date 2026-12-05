@@ -54,32 +54,30 @@ class _Bets extends StatelessWidget {
 
     return qualiStandingsBets != null
         ? Column(
-          children: [
-            ...List.generate(qualiStandingsBets.length, (int positionIndex) {
-              final bet = qualiStandingsBets[positionIndex];
+            children: [
+              ...List.generate(qualiStandingsBets.length, (int positionIndex) {
+                final bet = qualiStandingsBets[positionIndex];
 
-              return SeasonGrandPrixBetPreviewItem(
-                label: 'P${positionIndex + 1}',
-                labelColor: switch (positionIndex) {
-                  0 => customColors?.p1,
-                  1 => customColors?.p2,
-                  2 => customColors?.p3,
-                  _ => null,
-                },
-                betStatus: bet.status,
-                betChild:
-                    bet.betDriver != null
-                        ? DriverDescription(driverDetails: bet.betDriver!)
-                        : const NoText(),
-                resultsChild:
-                    bet.resultDriver != null
-                        ? DriverDescription(driverDetails: bet.resultDriver!)
-                        : const NoText(),
-                points: bet.points,
-              );
-            }),
-          ],
-        )
+                return SeasonGrandPrixBetPreviewItem(
+                  label: 'P${positionIndex + 1}',
+                  labelColor: switch (positionIndex) {
+                    0 => customColors?.p1,
+                    1 => customColors?.p2,
+                    2 => customColors?.p3,
+                    _ => null,
+                  },
+                  betStatus: bet.status,
+                  betChild: bet.betDriver != null
+                      ? DriverDescription(driverDetails: bet.betDriver!)
+                      : const NoText(),
+                  resultsChild: bet.resultDriver != null
+                      ? DriverDescription(driverDetails: bet.resultDriver!)
+                      : const NoText(),
+                  points: bet.points,
+                );
+              }),
+            ],
+          )
         : const SizedBox();
   }
 }

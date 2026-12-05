@@ -15,17 +15,18 @@ class SeasonGrandPrixBetPointsMapper {
     this._raceBetPointsMapper,
   );
 
-  SeasonGrandPrixBetPoints mapFromDto(
-    SeasonGrandPrixBetPointsDto dto,
-  ) => SeasonGrandPrixBetPoints(
-    id: dto.id,
-    playerId: dto.userId,
-    season: dto.season,
-    seasonGrandPrixId: dto.seasonGrandPrixId,
-    totalPoints: dto.total,
-    qualiBetPoints:
-        dto.quali != null ? _qualiBetPointsMapper.mapFromDto(dto.quali!) : null,
-    raceBetPoints:
-        dto.race != null ? _raceBetPointsMapper.mapFromDto(dto.race!) : null,
-  );
+  SeasonGrandPrixBetPoints mapFromDto(SeasonGrandPrixBetPointsDto dto) =>
+      SeasonGrandPrixBetPoints(
+        id: dto.id,
+        playerId: dto.userId,
+        season: dto.season,
+        seasonGrandPrixId: dto.seasonGrandPrixId,
+        totalPoints: dto.total,
+        qualiBetPoints: dto.quali != null
+            ? _qualiBetPointsMapper.mapFromDto(dto.quali!)
+            : null,
+        raceBetPoints: dto.race != null
+            ? _raceBetPointsMapper.mapFromDto(dto.race!)
+            : null,
+      );
 }

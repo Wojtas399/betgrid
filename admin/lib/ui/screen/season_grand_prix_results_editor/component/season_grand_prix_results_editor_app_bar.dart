@@ -52,10 +52,9 @@ class _SaveButton extends StatelessWidget {
     );
 
     return FilledButton(
-      onPressed:
-          canSave
-              ? context.read<SeasonGrandPrixResultsEditorCubit>().submit
-              : null,
+      onPressed: canSave
+          ? context.read<SeasonGrandPrixResultsEditorCubit>().submit
+          : null,
       child: Text(context.str.save),
     );
   }

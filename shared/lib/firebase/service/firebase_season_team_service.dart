@@ -5,8 +5,9 @@ class FirebaseSeasonTeamService {
   final _firebaseCollectionsReferences = FirebaseCollectionsReferences();
 
   Future<Iterable<SeasonTeamDto>> fetchAllTeamsFromSeason(int season) async {
-    final snapshot =
-        await _firebaseCollectionsReferences.seasonTeams(season).get();
+    final snapshot = await _firebaseCollectionsReferences
+        .seasonTeams(season)
+        .get();
     return snapshot.docs.map((doc) => doc.data());
   }
 
@@ -14,8 +15,10 @@ class FirebaseSeasonTeamService {
     required String id,
     required int season,
   }) async {
-    final snapshot =
-        await _firebaseCollectionsReferences.seasonTeams(season).doc(id).get();
+    final snapshot = await _firebaseCollectionsReferences
+        .seasonTeams(season)
+        .doc(id)
+        .get();
     return snapshot.data();
   }
 
@@ -43,8 +46,9 @@ class FirebaseSeasonTeamService {
       logoImgName: logoImgName,
       carImgName: carImgName,
     );
-    final docRef =
-        await _firebaseCollectionsReferences.seasonTeams(season).add(dto);
+    final docRef = await _firebaseCollectionsReferences
+        .seasonTeams(season)
+        .add(dto);
     final snapshot = await docRef.get();
     return snapshot.data();
   }

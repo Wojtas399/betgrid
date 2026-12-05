@@ -10,10 +10,7 @@ class FirebaseSeasonGrandPrixBetService {
     required String seasonGrandPrixId,
   }) async {
     final snapshot = await _firebaseCollectionsReferences
-        .seasonGrandPrixesBets(
-          userId: userId,
-          season: season,
-        )
+        .seasonGrandPrixesBets(userId: userId, season: season)
         .where(
           SeasonGrandPrixBetFields.seasonGrandPrixId,
           isEqualTo: seasonGrandPrixId,
@@ -50,10 +47,7 @@ class FirebaseSeasonGrandPrixBetService {
       willBeRedFlag: willBeRedFlag,
     );
     final docRef = await _firebaseCollectionsReferences
-        .seasonGrandPrixesBets(
-          userId: userId,
-          season: season,
-        )
+        .seasonGrandPrixesBets(userId: userId, season: season)
         .add(seasonGrandPrixBetDto);
     final snapshot = await docRef.get();
     return snapshot.data();
@@ -74,21 +68,18 @@ class FirebaseSeasonGrandPrixBetService {
     bool? willBeRedFlag,
   }) async {
     final docRef = _firebaseCollectionsReferences
-        .seasonGrandPrixesBets(
-          userId: userId,
-          season: season,
-        )
+        .seasonGrandPrixesBets(userId: userId, season: season)
         .doc(seasonGrandPrixBetId);
     await docRef.update({
       SeasonGrandPrixBetFields.qualiStandingsBySeasonDriverIds:
-            ?qualiStandingsBySeasonDriverIds,
+          ?qualiStandingsBySeasonDriverIds,
       SeasonGrandPrixBetFields.dnfSeasonDriverIds: ?dnfSeasonDriverIds,
       SeasonGrandPrixBetFields.p1SeasonDriverId: ?p1SeasonDriverId,
       SeasonGrandPrixBetFields.p2SeasonDriverId: ?p2SeasonDriverId,
       SeasonGrandPrixBetFields.p3SeasonDriverId: ?p3SeasonDriverId,
       SeasonGrandPrixBetFields.p10SeasonDriverId: ?p10SeasonDriverId,
       SeasonGrandPrixBetFields.fastestLapSeasonDriverId:
-            ?fastestLapSeasonDriverId,
+          ?fastestLapSeasonDriverId,
       SeasonGrandPrixBetFields.willBeSafetyCar: ?willBeSafetyCar,
       SeasonGrandPrixBetFields.willBeRedFlag: ?willBeRedFlag,
     });

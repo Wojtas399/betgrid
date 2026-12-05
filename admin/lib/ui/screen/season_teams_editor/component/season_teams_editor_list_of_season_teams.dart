@@ -39,15 +39,16 @@ class SeasonTeamsEditorListOfSeasonTeams extends StatelessWidget {
 
     return teamsFromSeason != null
         ? Column(
-          children: [
-            ...teamsFromSeason.map(
-              (team) => SeasonTeamsCreatorTeamItem(
-                team: team,
-                onDelete: () => _onDeleteTeam(context, team.id, team.shortName),
+            children: [
+              ...teamsFromSeason.map(
+                (team) => SeasonTeamsCreatorTeamItem(
+                  team: team,
+                  onDelete: () =>
+                      _onDeleteTeam(context, team.id, team.shortName),
+                ),
               ),
-            ),
-          ].divide(const Divider(height: 0)),
-        )
+            ].divide(const Divider(height: 0)),
+          )
         : const Center(child: CircularProgressIndicator());
   }
 }

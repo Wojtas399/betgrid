@@ -134,10 +134,7 @@ class FirebaseCollectionsReferences {
             if (data == null) {
               throw 'User document does not exist';
             }
-            return UserDto.fromFirestore(
-              id: snapshot.id,
-              json: data,
-            );
+            return UserDto.fromFirestore(id: snapshot.id, json: data);
           },
           toFirestore: (UserDto dto, _) => dto.toFirestore(),
         );
@@ -146,62 +143,58 @@ class FirebaseCollectionsReferences {
   CollectionReference<SeasonGrandPrixBetDto> seasonGrandPrixesBets({
     required String userId,
     required int season,
-  }) =>
-      _userSeason(userId, season)
-          .collection(_firebaseCollections.users.season.grandPrixesBets)
-          .withConverter<SeasonGrandPrixBetDto>(
-            fromFirestore: (snapshot, _) {
-              final data = snapshot.data();
-              if (data == null) throw 'SeasonGrandPrixBet document was null';
-              return SeasonGrandPrixBetDto.fromFirestore(
-                id: snapshot.id,
-                userId: userId,
-                season: season,
-                json: data,
-              );
-            },
-            toFirestore: (SeasonGrandPrixBetDto dto, _) => dto.toFirestore(),
-          );
-
-  CollectionReference<SeasonGrandPrixBetPointsDto> seasonGrandPrixesBetPoints({
-    required String userId,
-    required int season,
-  }) =>
-      _userSeason(userId, season)
-          .collection(_firebaseCollections.users.season.grandPrixesBetPoints)
-          .withConverter<SeasonGrandPrixBetPointsDto>(
-            fromFirestore: (snapshot, _) {
-              final data = snapshot.data();
-              if (data == null) {
-                throw 'SeasonGrandPrixBetPoints document was null';
-              }
-              return SeasonGrandPrixBetPointsDto.fromFirestore(
-                id: snapshot.id,
-                userId: userId,
-                season: season,
-                json: data,
-              );
-            },
-            toFirestore: (SeasonGrandPrixBetPointsDto dto, _) =>
-                dto.toFirestore(),
-          );
-
-  DocumentReference<UserStatsDto> userStats({
-    required String userId,
-    required int season,
-  }) =>
-      _userSeason(userId, season).withConverter<UserStatsDto>(
+  }) => _userSeason(userId, season)
+      .collection(_firebaseCollections.users.season.grandPrixesBets)
+      .withConverter<SeasonGrandPrixBetDto>(
         fromFirestore: (snapshot, _) {
           final data = snapshot.data();
-          if (data == null) throw 'User stats document was null';
-          return UserStatsDto.fromFirestore(
+          if (data == null) throw 'SeasonGrandPrixBet document was null';
+          return SeasonGrandPrixBetDto.fromFirestore(
+            id: snapshot.id,
             userId: userId,
             season: season,
             json: data,
           );
         },
-        toFirestore: (UserStatsDto dto, _) => dto.toFirestore(),
+        toFirestore: (SeasonGrandPrixBetDto dto, _) => dto.toFirestore(),
       );
+
+  CollectionReference<SeasonGrandPrixBetPointsDto> seasonGrandPrixesBetPoints({
+    required String userId,
+    required int season,
+  }) => _userSeason(userId, season)
+      .collection(_firebaseCollections.users.season.grandPrixesBetPoints)
+      .withConverter<SeasonGrandPrixBetPointsDto>(
+        fromFirestore: (snapshot, _) {
+          final data = snapshot.data();
+          if (data == null) {
+            throw 'SeasonGrandPrixBetPoints document was null';
+          }
+          return SeasonGrandPrixBetPointsDto.fromFirestore(
+            id: snapshot.id,
+            userId: userId,
+            season: season,
+            json: data,
+          );
+        },
+        toFirestore: (SeasonGrandPrixBetPointsDto dto, _) => dto.toFirestore(),
+      );
+
+  DocumentReference<UserStatsDto> userStats({
+    required String userId,
+    required int season,
+  }) => _userSeason(userId, season).withConverter<UserStatsDto>(
+    fromFirestore: (snapshot, _) {
+      final data = snapshot.data();
+      if (data == null) throw 'User stats document was null';
+      return UserStatsDto.fromFirestore(
+        userId: userId,
+        season: season,
+        json: data,
+      );
+    },
+    toFirestore: (UserStatsDto dto, _) => dto.toFirestore(),
+  );
 
   DocumentReference<dynamic> _season(int season) {
     return FirebaseFirestore.instance

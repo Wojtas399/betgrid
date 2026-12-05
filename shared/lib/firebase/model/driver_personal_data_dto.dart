@@ -21,9 +21,9 @@ class DriverPersonalDataDto {
   }
 
   Map<String, dynamic> toFirestore() => {
-        DriverPersonalDataFields.name: name,
-        DriverPersonalDataFields.surname: surname,
-      };
+    DriverPersonalDataFields.name: name,
+    DriverPersonalDataFields.surname: surname,
+  };
 }
 
 class DriverPersonalDataFields {

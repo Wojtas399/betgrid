@@ -20,9 +20,9 @@ class SeasonGrandPrixBetsBody extends StatelessWidget {
         ? const Center(child: CircularProgressIndicator())
         : cubitStatus.areNoBets
         ? EmptyContentInfo(
-          title: context.str.seasonGrandPrixBetsNoBetsTitle,
-          message: context.str.seasonGrandPrixBetsNoBetsMessage,
-        )
+            title: context.str.seasonGrandPrixBetsNoBetsTitle,
+            message: context.str.seasonGrandPrixBetsNoBetsMessage,
+          )
         : const SeasonGrandPrixBetsListOfBets();
   }
 }

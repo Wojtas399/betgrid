@@ -34,9 +34,8 @@ class ProfileThemeMode extends StatelessWidget {
         const GapVertical16(),
         ThemeModeSelection(
           selectedThemeMode: themeMode,
-          onThemeModeChanged:
-              (user.ThemeMode themeMode) =>
-                  _onThemeModeChanged(themeMode, context),
+          onThemeModeChanged: (user.ThemeMode themeMode) =>
+              _onThemeModeChanged(themeMode, context),
         ),
       ],
     );

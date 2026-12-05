@@ -12,10 +12,9 @@ class SeasonTeamsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create:
-          (_) =>
-              getIt<SeasonTeamsCubit>(param1: context.read<SeasonCubit>())
-                ..initialize(),
+      create: (_) =>
+          getIt<SeasonTeamsCubit>(param1: context.read<SeasonCubit>())
+            ..initialize(),
       child: const SeasonTeamsContent(),
     );
   }

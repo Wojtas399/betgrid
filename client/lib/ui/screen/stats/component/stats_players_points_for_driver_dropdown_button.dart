@@ -40,18 +40,17 @@ class _State extends State<StatsPlayersPointsForDriverDropdownButton> {
         initialValue: _selectedDriverId,
         decoration: const InputDecoration(fillColor: Colors.transparent),
         hint: Text(context.str.statsSelectDriver),
-        items:
-            allDrivers
-                ?.map(
-                  (DriverDetails driver) => DropdownMenuItem<String>(
-                    value: driver.seasonDriverId,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: DriverDescription(driverDetails: driver),
-                    ),
-                  ),
-                )
-                .toList(),
+        items: allDrivers
+            ?.map(
+              (DriverDetails driver) => DropdownMenuItem<String>(
+                value: driver.seasonDriverId,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: DriverDescription(driverDetails: driver),
+                ),
+              ),
+            )
+            .toList(),
         onChanged: (String? driverId) => _onDriverChanged(driverId),
       ),
     );

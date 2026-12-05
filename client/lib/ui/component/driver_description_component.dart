@@ -52,8 +52,9 @@ class DriverDescription extends StatelessWidget {
                 const GapHorizontal4(),
                 BodyMedium(
                   driverDetails.surname,
-                  fontWeight:
-                      boldedSurname ? FontWeight.bold : FontWeight.normal,
+                  fontWeight: boldedSurname
+                      ? FontWeight.bold
+                      : FontWeight.normal,
                 ),
               ],
             ),

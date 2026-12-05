@@ -39,39 +39,35 @@ class PlayerProfileGrandPrixesList extends StatelessWidget {
 
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(8, 24, 8, 64),
-      sliver:
-          isCubitLoading
-              ? const SliverFillRemaining(
-                child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [CircularProgressIndicator()],
-                ),
-              )
-              : SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  childCount: grandPrixesWithPoints.length,
-                  (BuildContext context, int index) {
-                    final item = grandPrixesWithPoints[index];
-
-                    return ScrollAnimatedItem(
-                      child: GrandPrixItem(
-                        betPoints: item.points,
-                        name: item.name,
-                        countryAlpha2Code: item.countryAlpha2Code,
-                        roundNumber: item.roundNumber,
-                        startDate: item.startDate,
-                        endDate: item.endDate,
-                        onPressed:
-                            () => _onGrandPrixPressed(
-                              item.seasonGrandPrixId,
-                              context,
-                            ),
-                      ),
-                    );
-                  },
-                ),
+      sliver: isCubitLoading
+          ? const SliverFillRemaining(
+              child: Column(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [CircularProgressIndicator()],
               ),
+            )
+          : SliverList(
+              delegate: SliverChildBuilderDelegate(
+                childCount: grandPrixesWithPoints.length,
+                (BuildContext context, int index) {
+                  final item = grandPrixesWithPoints[index];
+
+                  return ScrollAnimatedItem(
+                    child: GrandPrixItem(
+                      betPoints: item.points,
+                      name: item.name,
+                      countryAlpha2Code: item.countryAlpha2Code,
+                      roundNumber: item.roundNumber,
+                      startDate: item.startDate,
+                      endDate: item.endDate,
+                      onPressed: () =>
+                          _onGrandPrixPressed(item.seasonGrandPrixId, context),
+                    ),
+                  );
+                },
+              ),
+            ),
     );
   }
 }

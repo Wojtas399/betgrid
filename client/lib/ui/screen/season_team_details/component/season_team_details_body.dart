@@ -14,8 +14,9 @@ class SeasonTeamDetailsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final SeasonTeamDetailsState state =
-        context.watch<SeasonTeamDetailsCubit>().state;
+    final SeasonTeamDetailsState state = context
+        .watch<SeasonTeamDetailsCubit>()
+        .state;
 
     return switch (state) {
       SeasonTeamDetailsStateInitial() => const LinearProgressIndicator(),
@@ -63,19 +64,20 @@ class _Logo extends StatelessWidget {
     return logoUrl == null
         ? const SizedBox.shrink()
         : Container(
-          height: 150,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: teamBaseHexColor?.toColor().withAlpha(100),
-            border: Border.all(
-              width: 2,
-              color: teamBaseHexColor?.toColor() ?? context.colorScheme.surface,
+            height: 150,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              color: teamBaseHexColor?.toColor().withAlpha(100),
+              border: Border.all(
+                width: 2,
+                color:
+                    teamBaseHexColor?.toColor() ?? context.colorScheme.surface,
+              ),
             ),
-          ),
-          padding: const EdgeInsets.all(16),
-          child: Image.network(logoUrl),
-        );
+            padding: const EdgeInsets.all(16),
+            child: Image.network(logoUrl),
+          );
   }
 }
 
@@ -137,9 +139,9 @@ class _CarImage extends StatelessWidget {
     return carImageUrl == null
         ? const SizedBox.shrink()
         : Padding(
-          padding: const EdgeInsets.all(16),
-          child: Image.network(carImageUrl),
-        );
+            padding: const EdgeInsets.all(16),
+            child: Image.network(carImageUrl),
+          );
   }
 }
 
@@ -182,8 +184,8 @@ class _Details extends StatelessWidget {
           context.str.seasonTeamDetailsReserveDrivers,
           reserveDrivers.isNotEmpty
               ? reserveDrivers
-                  .map((driver) => '${driver.name} ${driver.surname}')
-                  .join('\n')
+                    .map((driver) => '${driver.name} ${driver.surname}')
+                    .join('\n')
               : '- - -',
         ),
       ],

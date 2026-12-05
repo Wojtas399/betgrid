@@ -21,9 +21,9 @@ class GrandPrixBasicInfoDto {
   }
 
   Map<String, dynamic> toFirestore() => {
-        GrandPrixBasicInfoFields.name: name,
-        GrandPrixBasicInfoFields.countryAlpha2Code: countryAlpha2Code,
-      };
+    GrandPrixBasicInfoFields.name: name,
+    GrandPrixBasicInfoFields.countryAlpha2Code: countryAlpha2Code,
+  };
 }
 
 class GrandPrixBasicInfoFields {

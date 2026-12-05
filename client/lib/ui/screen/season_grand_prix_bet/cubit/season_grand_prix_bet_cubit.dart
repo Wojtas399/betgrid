@@ -91,8 +91,9 @@ class SeasonGrandPrixBetCubit extends Cubit<SeasonGrandPrixBetState> {
     final String? grandPrixName = await _getGrandPrixName(grandPrixId).first;
     final String? playerId =
         _params.playerId ?? await _authRepository.loggedUserId$.first;
-    final String? playerUsername =
-        _params.playerId != null ? await _getPlayerUsername().first : null;
+    final String? playerUsername = _params.playerId != null
+        ? await _getPlayerUsername().first
+        : null;
 
     emit(
       SeasonGrandPrixBetState.preview(
@@ -131,18 +132,17 @@ class SeasonGrandPrixBetCubit extends Cubit<SeasonGrandPrixBetState> {
         emit(
           currentState is SeasonGrandPrixBetStateEditor
               ? currentState.copyWith(
-                durationToStart:
-                    durationToStartGp.isNegative
-                        ? Duration.zero
-                        : durationToStartGp,
-              )
+                  durationToStart: durationToStartGp.isNegative
+                      ? Duration.zero
+                      : durationToStartGp,
+                )
               : SeasonGrandPrixBetState.editor(
-                season: _params.season,
-                seasonGrandPrixId: _params.seasonGrandPrixId,
-                roundNumber: seasonGrandPrix.roundNumber,
-                grandPrixName: seasonGrandPrix.grandPrixName,
-                durationToStart: durationToStartGp,
-              ),
+                  season: _params.season,
+                  seasonGrandPrixId: _params.seasonGrandPrixId,
+                  roundNumber: seasonGrandPrix.roundNumber,
+                  grandPrixName: seasonGrandPrix.grandPrixName,
+                  durationToStart: durationToStartGp,
+                ),
         );
       }
     });
@@ -172,19 +172,17 @@ class SeasonGrandPrixBetCubit extends Cubit<SeasonGrandPrixBetState> {
           seasonGrandPrixId: _params.seasonGrandPrixId,
         )
         .switchMap(
-          (SeasonGrandPrix? seasonGrandPrix) =>
-              seasonGrandPrix == null
-                  ? Stream.value(null)
-                  : _getGrandPrixName(seasonGrandPrix.grandPrixId).map(
-                    (String? grandPrixName) =>
-                        grandPrixName == null
-                            ? null
-                            : _SeasonGrandPrixInfo(
-                              roundNumber: seasonGrandPrix.roundNumber,
-                              grandPrixName: grandPrixName,
-                              startDateTime: seasonGrandPrix.startDate,
-                            ),
-                  ),
+          (SeasonGrandPrix? seasonGrandPrix) => seasonGrandPrix == null
+              ? Stream.value(null)
+              : _getGrandPrixName(seasonGrandPrix.grandPrixId).map(
+                  (String? grandPrixName) => grandPrixName == null
+                      ? null
+                      : _SeasonGrandPrixInfo(
+                          roundNumber: seasonGrandPrix.roundNumber,
+                          grandPrixName: grandPrixName,
+                          startDateTime: seasonGrandPrix.startDate,
+                        ),
+                ),
         );
   }
 
@@ -197,8 +195,8 @@ class SeasonGrandPrixBetCubit extends Cubit<SeasonGrandPrixBetState> {
   Stream<String?> _getPlayerUsername() {
     return _params.playerId != null
         ? _playerRepository
-            .getById(_params.playerId!)
-            .map((Player? player) => player?.username)
+              .getById(_params.playerId!)
+              .map((Player? player) => player?.username)
         : Stream.value(null);
   }
 }

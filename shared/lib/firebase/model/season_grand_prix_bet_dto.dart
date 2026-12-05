@@ -59,19 +59,18 @@ class SeasonGrandPrixBetDto {
   }
 
   Map<String, dynamic> toFirestore() => {
-        SeasonGrandPrixBetFields.seasonGrandPrixId: seasonGrandPrixId,
-        SeasonGrandPrixBetFields.qualiStandingsBySeasonDriverIds:
-            qualiStandingsBySeasonDriverIds,
-        SeasonGrandPrixBetFields.p1SeasonDriverId: p1SeasonDriverId,
-        SeasonGrandPrixBetFields.p2SeasonDriverId: p2SeasonDriverId,
-        SeasonGrandPrixBetFields.p3SeasonDriverId: p3SeasonDriverId,
-        SeasonGrandPrixBetFields.p10SeasonDriverId: p10SeasonDriverId,
-        SeasonGrandPrixBetFields.fastestLapSeasonDriverId:
-            fastestLapSeasonDriverId,
-        SeasonGrandPrixBetFields.dnfSeasonDriverIds: dnfSeasonDriverIds,
-        SeasonGrandPrixBetFields.willBeSafetyCar: willBeSafetyCar,
-        SeasonGrandPrixBetFields.willBeRedFlag: willBeRedFlag,
-      };
+    SeasonGrandPrixBetFields.seasonGrandPrixId: seasonGrandPrixId,
+    SeasonGrandPrixBetFields.qualiStandingsBySeasonDriverIds:
+        qualiStandingsBySeasonDriverIds,
+    SeasonGrandPrixBetFields.p1SeasonDriverId: p1SeasonDriverId,
+    SeasonGrandPrixBetFields.p2SeasonDriverId: p2SeasonDriverId,
+    SeasonGrandPrixBetFields.p3SeasonDriverId: p3SeasonDriverId,
+    SeasonGrandPrixBetFields.p10SeasonDriverId: p10SeasonDriverId,
+    SeasonGrandPrixBetFields.fastestLapSeasonDriverId: fastestLapSeasonDriverId,
+    SeasonGrandPrixBetFields.dnfSeasonDriverIds: dnfSeasonDriverIds,
+    SeasonGrandPrixBetFields.willBeSafetyCar: willBeSafetyCar,
+    SeasonGrandPrixBetFields.willBeRedFlag: willBeRedFlag,
+  };
 }
 
 class SeasonGrandPrixBetFields {

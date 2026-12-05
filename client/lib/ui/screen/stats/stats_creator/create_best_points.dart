@@ -71,39 +71,35 @@ class CreateBestPoints {
             bestDriver?.seasonDriverPointsData.seasonDriverId,
           ).map(
             (_GpAndDriverDetails gpAndDriverDetails) => BestPoints(
-              bestGpPoints:
-                  bestGp != null
-                      ? BestPointsForGp(
-                        points: bestGp.seasonGpPointsData.points,
-                        playerName: bestGp.player.username,
-                        grandPrixName: gpAndDriverDetails.bestGp?.name,
-                      )
-                      : null,
-              bestQualiPoints:
-                  bestQuali != null
-                      ? BestPointsForGp(
-                        points: bestQuali.seasonGpPointsData.points,
-                        playerName: bestQuali.player.username,
-                        grandPrixName: gpAndDriverDetails.bestQualiGp?.name,
-                      )
-                      : null,
-              bestRacePoints:
-                  bestRace != null
-                      ? BestPointsForGp(
-                        points: bestRace.seasonGpPointsData.points,
-                        playerName: bestRace.player.username,
-                        grandPrixName: gpAndDriverDetails.bestRaceGp?.name,
-                      )
-                      : null,
-              bestDriverPoints:
-                  bestDriver != null
-                      ? BestPointsForDriver(
-                        points: bestDriver.seasonDriverPointsData.points,
-                        playerName: bestDriver.player.username,
-                        driverName: gpAndDriverDetails.bestDriver?.name,
-                        driverSurname: gpAndDriverDetails.bestDriver?.surname,
-                      )
-                      : null,
+              bestGpPoints: bestGp != null
+                  ? BestPointsForGp(
+                      points: bestGp.seasonGpPointsData.points,
+                      playerName: bestGp.player.username,
+                      grandPrixName: gpAndDriverDetails.bestGp?.name,
+                    )
+                  : null,
+              bestQualiPoints: bestQuali != null
+                  ? BestPointsForGp(
+                      points: bestQuali.seasonGpPointsData.points,
+                      playerName: bestQuali.player.username,
+                      grandPrixName: gpAndDriverDetails.bestQualiGp?.name,
+                    )
+                  : null,
+              bestRacePoints: bestRace != null
+                  ? BestPointsForGp(
+                      points: bestRace.seasonGpPointsData.points,
+                      playerName: bestRace.player.username,
+                      grandPrixName: gpAndDriverDetails.bestRaceGp?.name,
+                    )
+                  : null,
+              bestDriverPoints: bestDriver != null
+                  ? BestPointsForDriver(
+                      points: bestDriver.seasonDriverPointsData.points,
+                      playerName: bestDriver.player.username,
+                      driverName: gpAndDriverDetails.bestDriver?.name,
+                      driverSurname: gpAndDriverDetails.bestDriver?.surname,
+                    )
+                  : null,
             ),
           );
         });
@@ -127,49 +123,45 @@ class CreateBestPoints {
           return loggedUserName == null || stats == null
               ? Stream.value(null)
               : _getGpAndDriverDetails(
-                season,
-                bestGp?.seasonGrandPrixId,
-                bestQuali?.seasonGrandPrixId,
-                bestRace?.seasonGrandPrixId,
-                bestDriver?.seasonDriverId,
-              ).map(
-                (_GpAndDriverDetails gpAndDriverDetails) => BestPoints(
-                  bestGpPoints:
-                      bestGp != null
-                          ? BestPointsForGp(
+                  season,
+                  bestGp?.seasonGrandPrixId,
+                  bestQuali?.seasonGrandPrixId,
+                  bestRace?.seasonGrandPrixId,
+                  bestDriver?.seasonDriverId,
+                ).map(
+                  (_GpAndDriverDetails gpAndDriverDetails) => BestPoints(
+                    bestGpPoints: bestGp != null
+                        ? BestPointsForGp(
                             points: bestGp.points,
                             playerName: loggedUserName,
                             grandPrixName: gpAndDriverDetails.bestGp?.name,
                           )
-                          : null,
-                  bestQualiPoints:
-                      bestQuali != null
-                          ? BestPointsForGp(
+                        : null,
+                    bestQualiPoints: bestQuali != null
+                        ? BestPointsForGp(
                             points: bestQuali.points,
                             playerName: loggedUserName,
                             grandPrixName: gpAndDriverDetails.bestQualiGp?.name,
                           )
-                          : null,
-                  bestRacePoints:
-                      bestRace != null
-                          ? BestPointsForGp(
+                        : null,
+                    bestRacePoints: bestRace != null
+                        ? BestPointsForGp(
                             points: bestRace.points,
                             playerName: loggedUserName,
                             grandPrixName: gpAndDriverDetails.bestRaceGp?.name,
                           )
-                          : null,
-                  bestDriverPoints:
-                      bestDriver != null
-                          ? BestPointsForDriver(
+                        : null,
+                    bestDriverPoints: bestDriver != null
+                        ? BestPointsForDriver(
                             points: bestDriver.points,
                             playerName: loggedUserName,
                             driverName: gpAndDriverDetails.bestDriver?.name,
                             driverSurname:
                                 gpAndDriverDetails.bestDriver?.surname,
                           )
-                          : null,
-                ),
-              );
+                        : null,
+                  ),
+                );
         });
   }
 
@@ -198,10 +190,9 @@ class CreateBestPoints {
         playerId: loggedUserId,
         season: season,
       ),
-      (Player? player, PlayerStats? stats) =>
-          player != null && stats != null
-              ? (player: player, stats: stats)
-              : null,
+      (Player? player, PlayerStats? stats) => player != null && stats != null
+          ? (player: player, stats: stats)
+          : null,
     );
   }
 
@@ -229,9 +220,9 @@ class CreateBestPoints {
 
     return bestQualiPoints != null
         ? (
-          player: playerWithBestQuali.player,
-          seasonGpPointsData: bestQualiPoints,
-        )
+            player: playerWithBestQuali.player,
+            seasonGpPointsData: bestQualiPoints,
+          )
         : null;
   }
 
@@ -313,12 +304,11 @@ class CreateBestPoints {
     return _seasonGrandPrixRepository
         .getById(season: season, seasonGrandPrixId: seasonGpId)
         .switchMap(
-          (SeasonGrandPrix? seasonGrandPrix) =>
-              seasonGrandPrix != null
-                  ? _grandPrixBasicInfoRepository.getById(
-                    seasonGrandPrix.grandPrixId,
-                  )
-                  : Stream.value(null),
+          (SeasonGrandPrix? seasonGrandPrix) => seasonGrandPrix != null
+              ? _grandPrixBasicInfoRepository.getById(
+                  seasonGrandPrix.grandPrixId,
+                )
+              : Stream.value(null),
         );
   }
 
@@ -329,29 +319,31 @@ class CreateBestPoints {
     return _seasonDriverRepository
         .getById(season: season, seasonDriverId: seasonDriverId)
         .switchMap(
-          (SeasonDriver? seasonDriver) =>
-              seasonDriver != null
-                  ? _driverPersonalDataRepository.getById(seasonDriver.driverId)
-                  : Stream.value(null),
+          (SeasonDriver? seasonDriver) => seasonDriver != null
+              ? _driverPersonalDataRepository.getById(seasonDriver.driverId)
+              : Stream.value(null),
         );
   }
 }
 
 typedef _PlayerWithStats = ({Player player, PlayerStats stats});
 
-typedef _PlayerWithStatsGpData =
-    ({Player player, PlayerStatsPointsForGp seasonGpPointsData});
+typedef _PlayerWithStatsGpData = ({
+  Player player,
+  PlayerStatsPointsForGp seasonGpPointsData,
+});
 
-typedef _PlayerWithStatsDriverData =
-    ({Player player, PlayerStatsPointsForDriver seasonDriverPointsData});
+typedef _PlayerWithStatsDriverData = ({
+  Player player,
+  PlayerStatsPointsForDriver seasonDriverPointsData,
+});
 
-typedef _GpAndDriverDetails =
-    ({
-      GrandPrixBasicInfo? bestGp,
-      GrandPrixBasicInfo? bestQualiGp,
-      GrandPrixBasicInfo? bestRaceGp,
-      DriverPersonalData? bestDriver,
-    });
+typedef _GpAndDriverDetails = ({
+  GrandPrixBasicInfo? bestGp,
+  GrandPrixBasicInfo? bestQualiGp,
+  GrandPrixBasicInfo? bestRaceGp,
+  DriverPersonalData? bestDriver,
+});
 
 extension _PlayerWithStatsX on List<_PlayerWithStats> {
   void sortDescendingByGpPoints() {

@@ -9,17 +9,12 @@ class FirebaseUserStatsService {
     required int season,
   }) async {
     final snapshot = await _firebaseCollectionsReferences
-        .userStats(
-          userId: userId,
-          season: season,
-        )
+        .userStats(userId: userId, season: season)
         .get();
     return snapshot.data();
   }
 
-  Future<UserStatsDto?> add({
-    required UserStatsDto userStatsDto,
-  }) async {
+  Future<UserStatsDto?> add({required UserStatsDto userStatsDto}) async {
     final docRef = _firebaseCollectionsReferences.userStats(
       userId: userStatsDto.userId,
       season: userStatsDto.season,

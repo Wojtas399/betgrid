@@ -41,39 +41,35 @@ class SeasonGrandPrixBetEditorRacePodiumAndP10 extends StatelessWidget {
           labelColor: context.customColors?.p1,
           selectedSeasonDriverId: p1SeasonDriverId,
           allSelectedSeasonDriverIds: allSelectedSeasonDriverIdsFromPodium,
-          onSeasonDriverSelected:
-              context
-                  .read<SeasonGrandPrixBetEditorCubit>()
-                  .onRaceP1DriverChanged,
+          onSeasonDriverSelected: context
+              .read<SeasonGrandPrixBetEditorCubit>()
+              .onRaceP1DriverChanged,
         ),
         SeasonGrandPrixBetEditorDriverField(
           label: 'P2',
           labelColor: context.customColors?.p2,
           selectedSeasonDriverId: p2SeasonDriverId,
           allSelectedSeasonDriverIds: allSelectedSeasonDriverIdsFromPodium,
-          onSeasonDriverSelected:
-              context
-                  .read<SeasonGrandPrixBetEditorCubit>()
-                  .onRaceP2DriverChanged,
+          onSeasonDriverSelected: context
+              .read<SeasonGrandPrixBetEditorCubit>()
+              .onRaceP2DriverChanged,
         ),
         SeasonGrandPrixBetEditorDriverField(
           label: 'P3',
           labelColor: context.customColors?.p3,
           selectedSeasonDriverId: p3SeasonDriverId,
           allSelectedSeasonDriverIds: allSelectedSeasonDriverIdsFromPodium,
-          onSeasonDriverSelected:
-              context
-                  .read<SeasonGrandPrixBetEditorCubit>()
-                  .onRaceP3DriverChanged,
+          onSeasonDriverSelected: context
+              .read<SeasonGrandPrixBetEditorCubit>()
+              .onRaceP3DriverChanged,
         ),
         SeasonGrandPrixBetEditorDriverField(
           label: 'P10',
           selectedSeasonDriverId: p10SeasonDriverId,
           allSelectedSeasonDriverIds: allSelectedSeasonDriverIdsFromPodium,
-          onSeasonDriverSelected:
-              context
-                  .read<SeasonGrandPrixBetEditorCubit>()
-                  .onRaceP10DriverChanged,
+          onSeasonDriverSelected: context
+              .read<SeasonGrandPrixBetEditorCubit>()
+              .onRaceP10DriverChanged,
         ),
       ],
     );

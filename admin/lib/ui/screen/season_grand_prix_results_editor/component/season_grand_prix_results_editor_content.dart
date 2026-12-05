@@ -28,8 +28,9 @@ class _Body extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final SeasonGrandPrixResultsEditorState state =
-        context.watch<SeasonGrandPrixResultsEditorCubit>().state;
+    final SeasonGrandPrixResultsEditorState state = context
+        .watch<SeasonGrandPrixResultsEditorCubit>()
+        .state;
 
     return switch (state) {
       SeasonGrandPrixResultsEditorStateInitial() => const Center(
@@ -69,7 +70,10 @@ class _Section extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 16.0,
-      children: [TitleLarge(title, fontWeight: FontWeight.bold), body],
+      children: [
+        TitleLarge(title, fontWeight: FontWeight.bold),
+        body,
+      ],
     ),
   );
 }

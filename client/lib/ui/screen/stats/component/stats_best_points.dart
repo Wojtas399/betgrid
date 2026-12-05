@@ -30,10 +30,9 @@ class StatsBestPoints extends StatelessWidget {
                   label: 'Grand Prix',
                   points: bestPoints?.bestGpPoints?.points,
                   value: bestPoints?.bestGpPoints?.grandPrixName,
-                  playerName:
-                      areGroupedStats
-                          ? bestPoints?.bestGpPoints?.playerName
-                          : null,
+                  playerName: areGroupedStats
+                      ? bestPoints?.bestGpPoints?.playerName
+                      : null,
                 ),
               ),
               const VerticalDivider(),
@@ -42,10 +41,9 @@ class StatsBestPoints extends StatelessWidget {
                   label: 'Kwalifikacje',
                   points: bestPoints?.bestQualiPoints?.points,
                   value: bestPoints?.bestQualiPoints?.grandPrixName,
-                  playerName:
-                      areGroupedStats
-                          ? bestPoints?.bestQualiPoints?.playerName
-                          : null,
+                  playerName: areGroupedStats
+                      ? bestPoints?.bestQualiPoints?.playerName
+                      : null,
                 ),
               ),
             ],
@@ -60,10 +58,9 @@ class StatsBestPoints extends StatelessWidget {
                   label: 'Wyścig',
                   points: bestPoints?.bestRacePoints?.points,
                   value: bestPoints?.bestRacePoints?.grandPrixName,
-                  playerName:
-                      areGroupedStats
-                          ? bestPoints?.bestRacePoints?.playerName
-                          : null,
+                  playerName: areGroupedStats
+                      ? bestPoints?.bestRacePoints?.playerName
+                      : null,
                 ),
               ),
               const VerticalDivider(),
@@ -73,10 +70,9 @@ class StatsBestPoints extends StatelessWidget {
                   points: bestPoints?.bestDriverPoints?.points,
                   value:
                       '${bestPoints?.bestDriverPoints?.driverName} ${bestPoints?.bestDriverPoints?.driverSurname}',
-                  playerName:
-                      areGroupedStats
-                          ? bestPoints?.bestDriverPoints?.playerName
-                          : null,
+                  playerName: areGroupedStats
+                      ? bestPoints?.bestDriverPoints?.playerName
+                      : null,
                 ),
               ),
             ],

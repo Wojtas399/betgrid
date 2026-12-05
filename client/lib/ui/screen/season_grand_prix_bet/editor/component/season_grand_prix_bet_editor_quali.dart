@@ -44,10 +44,11 @@ class SeasonGrandPrixBetEditorQuali extends StatelessWidget {
             },
             selectedSeasonDriverId:
                 qualiStandingsBySeasonDriverIds[positionIndex],
-            allSelectedSeasonDriverIds:
-                qualiStandingsBySeasonDriverIds.whereType<String>().toList(),
-            onSeasonDriverSelected:
-                (String selectedSeasonDriverId) => _onDriverSelected(
+            allSelectedSeasonDriverIds: qualiStandingsBySeasonDriverIds
+                .whereType<String>()
+                .toList(),
+            onSeasonDriverSelected: (String selectedSeasonDriverId) =>
+                _onDriverSelected(
                   positionIndex,
                   selectedSeasonDriverId,
                   context,

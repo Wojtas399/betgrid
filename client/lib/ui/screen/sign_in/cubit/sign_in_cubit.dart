@@ -35,6 +35,10 @@ class SignInCubit extends Cubit<SignInState> {
 
   Future<void> signInWithGoogle() async {
     emit(const SignInStateLoading());
-    await _authRepository.signInWithGoogle();
+    try {
+      await _authRepository.signInWithGoogle();
+    } catch (_) {
+      emit(const SignInStateFailure());
+    }
   }
 }

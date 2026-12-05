@@ -5,8 +5,10 @@ class FirebaseUserService {
   final _firebaseCollectionReferences = FirebaseCollectionsReferences();
 
   Future<UserDto?> fetchById(String userId) async {
-    final snapshot =
-        await _firebaseCollectionReferences.users().doc(userId).get();
+    final snapshot = await _firebaseCollectionReferences
+        .users()
+        .doc(userId)
+        .get();
     return snapshot.data();
   }
 

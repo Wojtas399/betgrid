@@ -40,9 +40,8 @@ class DialogService {
     if (context == null) return null;
     return await showModalBottomSheet<T?>(
       context: context,
-      builder:
-          (BuildContext context) =>
-              ActionsDialog(actions: actions, title: title),
+      builder: (BuildContext context) =>
+          ActionsDialog(actions: actions, title: title),
     );
   }
 
@@ -71,12 +70,10 @@ class DialogService {
       pageBuilder: (_, a1, a2) => Dialog.fullscreen(child: dialog),
       transitionBuilder: (BuildContext context, anim1, anim2, child) {
         return SlideTransition(
-          position: Tween(
-            begin: const Offset(0.0, 1.0),
-            end: Offset.zero,
-          ).animate(
-            CurvedAnimation(parent: anim1, curve: Curves.easeInOutQuart),
-          ),
+          position: Tween(begin: const Offset(0.0, 1.0), end: Offset.zero)
+              .animate(
+                CurvedAnimation(parent: anim1, curve: Curves.easeInOutQuart),
+              ),
           child: child,
         );
       },

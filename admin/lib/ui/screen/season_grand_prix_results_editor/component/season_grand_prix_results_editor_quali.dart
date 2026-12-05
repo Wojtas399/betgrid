@@ -45,9 +45,8 @@ class SeasonGrandPrixResultsEditorQuali extends StatelessWidget {
               _ => null,
             },
             selectedDriverId: qualiStandingsBySeasonDriverIds[positionIndex],
-            onDriverSelected:
-                (String selectedDriverId) =>
-                    _onDriverSelected(positionIndex, selectedDriverId, context),
+            onDriverSelected: (String selectedDriverId) =>
+                _onDriverSelected(positionIndex, selectedDriverId, context),
           ),
         ).divide(const Divider()),
       ],

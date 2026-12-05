@@ -27,8 +27,10 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   Future<void> _addGrandPrixToSeason(BuildContext context) async {
-    final int? selectedSeason =
-        context.read<SeasonGrandPrixesEditorCubit>().state.selectedSeason;
+    final int? selectedSeason = context
+        .read<SeasonGrandPrixesEditorCubit>()
+        .state
+        .selectedSeason;
     if (selectedSeason == null) return;
     getIt<DialogService>().showFullScreenDialog(
       NewSeasonGrandPrixDialog(season: selectedSeason),
@@ -46,10 +48,9 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
       title: Text(context.str.seasonGrandPrixesEditorScreenTitle),
       actions: [
         IconButton(
-          onPressed:
-              areThereOtherGrandPrixesToAdd == true
-                  ? () => _addGrandPrixToSeason(context)
-                  : null,
+          onPressed: areThereOtherGrandPrixesToAdd == true
+              ? () => _addGrandPrixToSeason(context)
+              : null,
           icon: const Icon(Icons.add),
         ),
       ],
@@ -69,21 +70,21 @@ class _Body extends StatelessWidget {
     return cubitStatus.isInitial
         ? const Center(child: CircularProgressIndicator())
         : SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 24),
-            child: Column(
-              children: [
-                const SeasonGrandPrixesEditorSeasonSelection(),
-                const GapVertical24(),
-                if (cubitStatus.isChangingSeason) ...[
-                  const CircularProgressIndicator(),
-                ] else ...[
-                  const SeasonGrandPrixesEditorListOfSeasonGrandPrixes(),
-                  const GapVertical32(),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              child: Column(
+                children: [
+                  const SeasonGrandPrixesEditorSeasonSelection(),
+                  const GapVertical24(),
+                  if (cubitStatus.isChangingSeason) ...[
+                    const CircularProgressIndicator(),
+                  ] else ...[
+                    const SeasonGrandPrixesEditorListOfSeasonGrandPrixes(),
+                    const GapVertical32(),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-        );
+          );
   }
 }

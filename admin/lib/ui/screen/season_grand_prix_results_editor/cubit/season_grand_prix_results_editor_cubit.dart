@@ -245,43 +245,40 @@ class SeasonGrandPrixResultsEditorCubit
   void _manageListenedParams(_ListenedParams params) {
     final SeasonGrandPrixResults? seasonGpResults =
         params.seasonGrandPrixResults;
-    final List<DriverDetails> sortedAllDrivers = [
-      ...params.detailsOfAllDriversFromSeason,
-    ]..sort(
-      (DriverDetails d1, DriverDetails d2) =>
-          d1.teamName != d2.teamName
+    final List<DriverDetails> sortedAllDrivers =
+        [...params.detailsOfAllDriversFromSeason]..sort(
+          (DriverDetails d1, DriverDetails d2) => d1.teamName != d2.teamName
               ? d1.teamName.compareTo(d2.teamName)
               : d1.surname.compareTo(d2.surname),
-    );
+        );
 
     List<DriverDetails> dnfSeasonDrivers = [];
     if (seasonGpResults?.dnfSeasonDriverIds != null) {
-      dnfSeasonDrivers =
-          seasonGpResults!.dnfSeasonDriverIds!
-              .map(
-                (String seasonDriverId) =>
-                    params.detailsOfAllDriversFromSeason.firstWhere(
-                      (DriverDetails driverDetails) =>
-                          driverDetails.seasonDriverId == seasonDriverId,
-                    ),
-              )
-              .toList();
+      dnfSeasonDrivers = seasonGpResults!.dnfSeasonDriverIds!
+          .map(
+            (String seasonDriverId) =>
+                params.detailsOfAllDriversFromSeason.firstWhere(
+                  (DriverDetails driverDetails) =>
+                      driverDetails.seasonDriverId == seasonDriverId,
+                ),
+          )
+          .toList();
     }
 
     emit(
       state is SeasonGrandPrixResultsEditorStateLoaded
           ? _copyWithCurrentLoadedState(
-            params.grandPrixName,
-            sortedAllDrivers,
-            seasonGpResults,
-            dnfSeasonDrivers,
-          )
+              params.grandPrixName,
+              sortedAllDrivers,
+              seasonGpResults,
+              dnfSeasonDrivers,
+            )
           : _createNewLoadedState(
-            params.grandPrixName,
-            sortedAllDrivers,
-            seasonGpResults,
-            dnfSeasonDrivers,
-          ),
+              params.grandPrixName,
+              sortedAllDrivers,
+              seasonGpResults,
+              dnfSeasonDrivers,
+            ),
     );
   }
 
@@ -296,10 +293,9 @@ class SeasonGrandPrixResultsEditorCubit
       p3SeasonDriverId: _loadedState.raceForm.p3SeasonDriverId,
       p10SeasonDriverId: _loadedState.raceForm.p10SeasonDriverId,
       fastestLapSeasonDriverId: _loadedState.raceForm.fastestLapSeasonDriverId,
-      dnfSeasonDriverIds:
-          _loadedState.raceForm.dnfSeasonDrivers
-              .map((DriverDetails driver) => driver.seasonDriverId)
-              .toList(),
+      dnfSeasonDriverIds: _loadedState.raceForm.dnfSeasonDrivers
+          .map((DriverDetails driver) => driver.seasonDriverId)
+          .toList(),
       wasThereSafetyCar: _loadedState.raceForm.wasThereSafetyCar,
       wasThereRedFlag: _loadedState.raceForm.wasThereRedFlag,
     );
@@ -316,10 +312,9 @@ class SeasonGrandPrixResultsEditorCubit
       p3SeasonDriverId: _loadedState.raceForm.p3SeasonDriverId,
       p10SeasonDriverId: _loadedState.raceForm.p10SeasonDriverId,
       fastestLapSeasonDriverId: _loadedState.raceForm.fastestLapSeasonDriverId,
-      dnfSeasonDriverIds:
-          _loadedState.raceForm.dnfSeasonDrivers
-              .map((DriverDetails driver) => driver.seasonDriverId)
-              .toList(),
+      dnfSeasonDriverIds: _loadedState.raceForm.dnfSeasonDrivers
+          .map((DriverDetails driver) => driver.seasonDriverId)
+          .toList(),
       wasThereSafetyCar: _loadedState.raceForm.wasThereSafetyCar,
       wasThereRedFlag: _loadedState.raceForm.wasThereRedFlag,
     );
@@ -345,12 +340,11 @@ class SeasonGrandPrixResultsEditorCubit
     return _seasonGrandPrixRepository
         .getById(season: _season, id: _seasonGrandPrixId)
         .switchMap(
-          (SeasonGrandPrix? seasonGrandPrix) =>
-              seasonGrandPrix == null
-                  ? Stream.value(null)
-                  : _grandPrixBasicInfoRepository.getById(
-                    seasonGrandPrix.grandPrixId,
-                  ),
+          (SeasonGrandPrix? seasonGrandPrix) => seasonGrandPrix == null
+              ? Stream.value(null)
+              : _grandPrixBasicInfoRepository.getById(
+                  seasonGrandPrix.grandPrixId,
+                ),
         )
         .map(
           (GrandPrixBasicInfo? grandPrixBasicInfo) => grandPrixBasicInfo?.name,
@@ -416,15 +410,15 @@ class SeasonGrandPrixResultsEditorCubit
       _seasonTeamRepository.getById(id: seasonDriver.teamId, season: _season),
       (DriverPersonalData? driverPersonalData, SeasonTeam? team) =>
           driverPersonalData == null || team == null
-              ? null
-              : DriverDetails(
-                seasonDriverId: seasonDriver.id,
-                name: driverPersonalData.name,
-                surname: driverPersonalData.surname,
-                number: seasonDriver.driverNumber,
-                teamName: team.shortName,
-                teamHexColor: team.baseHexColor,
-              ),
+          ? null
+          : DriverDetails(
+              seasonDriverId: seasonDriver.id,
+              name: driverPersonalData.name,
+              surname: driverPersonalData.surname,
+              number: seasonDriver.driverNumber,
+              teamName: team.shortName,
+              teamHexColor: team.baseHexColor,
+            ),
     ).distinct();
   }
 }

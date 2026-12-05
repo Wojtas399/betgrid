@@ -19,13 +19,11 @@ class GetFinishedGrandPrixesFromSeasonUseCase {
     return _seasonGrandPrixRepository
         .getAllFromSeason(season)
         .map(
-          (List<SeasonGrandPrix> allSeasonGrandPrixes) =>
-              allSeasonGrandPrixes
-                  .where(
-                    (seasonGrandPrix) =>
-                        seasonGrandPrix.startDate.isBefore(now),
-                  )
-                  .toList(),
+          (List<SeasonGrandPrix> allSeasonGrandPrixes) => allSeasonGrandPrixes
+              .where(
+                (seasonGrandPrix) => seasonGrandPrix.startDate.isBefore(now),
+              )
+              .toList(),
         );
   }
 }

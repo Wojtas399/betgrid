@@ -5,8 +5,9 @@ class FirebaseSeasonDriverService {
   final _firebaseCollectionsReferences = FirebaseCollectionsReferences();
 
   Future<List<SeasonDriverDto>> fetchAllFromSeason(int season) async {
-    final snapshot =
-        await _firebaseCollectionsReferences.seasonDrivers(season).get();
+    final snapshot = await _firebaseCollectionsReferences
+        .seasonDrivers(season)
+        .get();
     return snapshot.docs.map((doc) => doc.data()).toList();
   }
 
@@ -44,8 +45,9 @@ class FirebaseSeasonDriverService {
       driverNumber: driverNumber,
       seasonTeamId: seasonTeamId,
     );
-    final docRef =
-        await _firebaseCollectionsReferences.seasonDrivers(season).add(dto);
+    final docRef = await _firebaseCollectionsReferences
+        .seasonDrivers(season)
+        .add(dto);
     final snapshot = await docRef.get();
     return snapshot.data();
   }

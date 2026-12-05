@@ -18,10 +18,8 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create:
-        (BuildContext context) =>
-            getIt.get<HomeCubit>(param1: context.read<SeasonCubit>())
-              ..initialize(),
+    create: (BuildContext context) =>
+        getIt.get<HomeCubit>(param1: context.read<SeasonCubit>())..initialize(),
     child: const _ActionStatusListener(child: HomeContent()),
   );
 }
@@ -48,12 +46,9 @@ class _ActionStatusListener extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocListener<HomeCubit, HomeState>(
-      listenWhen:
-          (prev, curr) =>
-              prev is HomeStateLoaded
-                  ? curr is HomeStateLoaded &&
-                      prev.actionStatus != curr.actionStatus
-                  : curr is HomeStateLoaded,
+      listenWhen: (prev, curr) => prev is HomeStateLoaded
+          ? curr is HomeStateLoaded && prev.actionStatus != curr.actionStatus
+          : curr is HomeStateLoaded,
       listener: (context, state) => _onStateChanged(context, state.loaded),
       child: child,
     );

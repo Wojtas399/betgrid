@@ -2,14 +2,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class FirebaseAuthService {
-  static final Future<void> _googleSignInInitialized =
-      GoogleSignIn.instance.initialize();
+  static Future<void>? _googleSignInInitialization;
 
   Stream<String?> get loggedUserId$ =>
       FirebaseAuth.instance.authStateChanges().map((User? user) => user?.uid);
 
   Future<void> signInWithGoogle() async {
-    await _googleSignInInitialized;
+    await _initializeGoogleSignIn();
     final GoogleSignInAccount googleUser;
     try {
       googleUser = await GoogleSignIn.instance.authenticate();
@@ -21,6 +20,16 @@ class FirebaseAuthService {
       idToken: googleUser.authentication.idToken,
     );
     await FirebaseAuth.instance.signInWithCredential(authCredential);
+  }
+
+  Future<void> _initializeGoogleSignIn() async {
+    try {
+      await (_googleSignInInitialization ??= GoogleSignIn.instance
+          .initialize());
+    } catch (_) {
+      _googleSignInInitialization = null;
+      rethrow;
+    }
   }
 
   Future<void> signOut() async {

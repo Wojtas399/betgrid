@@ -9,16 +9,15 @@ class UserStatsPointsForGpDto {
 
   factory UserStatsPointsForGpDto.fromFirestore({
     required Map<String, dynamic> json,
-  }) =>
-      UserStatsPointsForGpDto(
-        seasonGrandPrixId: json[UserStatsPointsForGpFields.seasonGrandPrixId],
-        points: json[UserStatsPointsForGpFields.points],
-      );
+  }) => UserStatsPointsForGpDto(
+    seasonGrandPrixId: json[UserStatsPointsForGpFields.seasonGrandPrixId],
+    points: json[UserStatsPointsForGpFields.points],
+  );
 
   Map<String, dynamic> toFirestore() => {
-        UserStatsPointsForGpFields.seasonGrandPrixId: seasonGrandPrixId,
-        UserStatsPointsForGpFields.points: points,
-      };
+    UserStatsPointsForGpFields.seasonGrandPrixId: seasonGrandPrixId,
+    UserStatsPointsForGpFields.points: points,
+  };
 }
 
 class UserStatsPointsForGpFields {

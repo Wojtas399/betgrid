@@ -36,8 +36,7 @@ class _State extends State<ScrollAnimatedItem>
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: _animationController,
     child: widget.child,
-    builder:
-        (_, Widget? child) =>
-            Transform.scale(scale: scaleAnimation.value, child: child),
+    builder: (_, Widget? child) =>
+        Transform.scale(scale: scaleAnimation.value, child: child),
   );
 }

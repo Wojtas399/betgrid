@@ -26,10 +26,10 @@ class UserDto {
   }
 
   Map<String, dynamic> toFirestore() => {
-        UserFields.username: username,
-        UserFields.themeMode: themeMode.name,
-        UserFields.themePrimaryColor: themePrimaryColor.name,
-      };
+    UserFields.username: username,
+    UserFields.themeMode: themeMode.name,
+    UserFields.themePrimaryColor: themePrimaryColor.name,
+  };
 
   static ThemeModeDto _mapThemeModeFromString(String value) {
     switch (value) {
