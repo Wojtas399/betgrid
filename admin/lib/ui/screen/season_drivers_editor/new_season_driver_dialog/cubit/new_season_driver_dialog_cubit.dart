@@ -136,8 +136,7 @@ class NewSeasonDriverDialogCubit extends Cubit<NewSeasonDriverDialogState> {
   }
 }
 
-typedef _ListenedParams =
-    ({
-      List<DriverPersonalData> driversToSelect,
-      List<SeasonTeam> teamsToSelect,
-    });
+typedef _ListenedParams = ({
+  List<DriverPersonalData> driversToSelect,
+  List<SeasonTeam> teamsToSelect,
+});

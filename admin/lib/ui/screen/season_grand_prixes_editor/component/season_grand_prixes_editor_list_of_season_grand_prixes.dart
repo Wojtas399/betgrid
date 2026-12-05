@@ -20,10 +20,9 @@ class SeasonGrandPrixesEditorListOfSeasonGrandPrixes extends StatelessWidget {
   ) async {
     final cubit = context.read<SeasonGrandPrixesEditorCubit>();
     final bool? canDelete = await getIt<DialogService>().askForConfirmation(
-      title:
-          context
-              .str
-              .seasonGrandPrixesEditorSeasonGrandPrixDeletionConfirmationTitle,
+      title: context
+          .str
+          .seasonGrandPrixesEditorSeasonGrandPrixDeletionConfirmationTitle,
       message: context.str
           .seasonGrandPrixesEditorSeasonGrandPrixDeletionConfirmationMessage(
             grandPrixName,
@@ -43,26 +42,27 @@ class SeasonGrandPrixesEditorListOfSeasonGrandPrixes extends StatelessWidget {
 
     return grandPrixesFromSeason != null
         ? Column(
-          children: [
-            ...grandPrixesFromSeason.map(
-              (grandPrix) => SlidableItem(
-                onDelete:
-                    () => _onDeleteGrandPrix(
-                      grandPrix.seasonGrandPrixId,
-                      grandPrix.grandPrixName,
-                      context,
-                    ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 8,
-                    horizontal: 16,
+            children: [
+              ...grandPrixesFromSeason.map(
+                (grandPrix) => SlidableItem(
+                  onDelete: () => _onDeleteGrandPrix(
+                    grandPrix.seasonGrandPrixId,
+                    grandPrix.grandPrixName,
+                    context,
                   ),
-                  child: SeasonGrandPrixItem(seasonGrandPrixDetails: grandPrix),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 8,
+                      horizontal: 16,
+                    ),
+                    child: SeasonGrandPrixItem(
+                      seasonGrandPrixDetails: grandPrix,
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ].divide(const Divider(height: 0)),
-        )
+            ].divide(const Divider(height: 0)),
+          )
         : const Center(child: CircularProgressIndicator());
   }
 }

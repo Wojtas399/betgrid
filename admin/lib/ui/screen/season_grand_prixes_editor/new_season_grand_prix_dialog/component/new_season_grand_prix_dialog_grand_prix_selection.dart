@@ -30,15 +30,14 @@ class NewSeasonGrandPrixDialogGrandPrixSelection extends StatelessWidget {
       decoration: InputDecoration(
         hintText: context.str.seasonGrandPrixesEditorSelectGrandPrix,
       ),
-      items:
-          grandPrixesToSelect
-              ?.map(
-                (GrandPrixBasicInfo grandPrix) => DropdownMenuItem<String>(
-                  value: grandPrix.id,
-                  child: Text(grandPrix.name),
-                ),
-              )
-              .toList(),
+      items: grandPrixesToSelect
+          ?.map(
+            (GrandPrixBasicInfo grandPrix) => DropdownMenuItem<String>(
+              value: grandPrix.id,
+              child: Text(grandPrix.name),
+            ),
+          )
+          .toList(),
       onChanged: (String? grandPrixId) => _onChanged(grandPrixId, context),
     );
   }

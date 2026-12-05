@@ -156,5 +156,7 @@ class _CountryAlpha2CodeState extends State<_CountryAlpha2Code> {
   }
 }
 
-typedef _TextFieldListenedParams =
-    ({NewGrandPrixDialogStateStatus cubitStateStatus, bool isEmpty});
+typedef _TextFieldListenedParams = ({
+  NewGrandPrixDialogStateStatus cubitStateStatus,
+  bool isEmpty,
+});

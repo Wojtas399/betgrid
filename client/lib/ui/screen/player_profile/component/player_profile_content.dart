@@ -27,14 +27,14 @@ class _Body extends StatelessWidget {
     return isCubitLoading
         ? const Center(child: CircularProgressIndicator())
         : CustomScrollView(
-          slivers: [
-            PlayerProfileAppBar.build(
-              backgroundColor: context.colorScheme.primary,
-              foregroundColor: Theme.of(context).canvasColor,
-            ),
-            const PlayerProfileTotalPoints(),
-            const PlayerProfileGrandPrixesList(),
-          ],
-        );
+            slivers: [
+              PlayerProfileAppBar.build(
+                backgroundColor: context.colorScheme.primary,
+                foregroundColor: Theme.of(context).canvasColor,
+              ),
+              const PlayerProfileTotalPoints(),
+              const PlayerProfileGrandPrixesList(),
+            ],
+          );
   }
 }

@@ -41,21 +41,20 @@ class SeasonDriversEditorListOfSeasonDrivers extends StatelessWidget {
 
     return driversFromSeason != null
         ? Column(
-          children: [
-            ...driversFromSeason.map(
-              (driverDescription) => SeasonDriversEditorDriverItem(
-                driverDescription: driverDescription,
-                onDelete:
-                    () => _onDeleteDriver(
-                      driverDescription.seasonDriverId,
-                      driverDescription.name,
-                      driverDescription.surname,
-                      context,
-                    ),
+            children: [
+              ...driversFromSeason.map(
+                (driverDescription) => SeasonDriversEditorDriverItem(
+                  driverDescription: driverDescription,
+                  onDelete: () => _onDeleteDriver(
+                    driverDescription.seasonDriverId,
+                    driverDescription.name,
+                    driverDescription.surname,
+                    context,
+                  ),
+                ),
               ),
-            ),
-          ].divide(const Divider(height: 0)),
-        )
+            ].divide(const Divider(height: 0)),
+          )
         : const Center(child: CircularProgressIndicator());
   }
 }

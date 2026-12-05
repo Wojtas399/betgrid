@@ -5,8 +5,9 @@ class FirebaseDriverPersonalDataService {
   final _firebaseCollectionsReferences = FirebaseCollectionsReferences();
 
   Future<List<DriverPersonalDataDto>> fetchAll() async {
-    final snapshot =
-        await _firebaseCollectionsReferences.driversPersonalData().get();
+    final snapshot = await _firebaseCollectionsReferences
+        .driversPersonalData()
+        .get();
     return snapshot.docs.map((doc) => doc.data()).toList();
   }
 
@@ -23,8 +24,9 @@ class FirebaseDriverPersonalDataService {
     required String surname,
   }) async {
     final dto = DriverPersonalDataDto(name: name, surname: surname);
-    final docRef =
-        await _firebaseCollectionsReferences.driversPersonalData().add(dto);
+    final docRef = await _firebaseCollectionsReferences
+        .driversPersonalData()
+        .add(dto);
     final snapshot = await docRef.get();
     return snapshot.data();
   }

@@ -35,8 +35,9 @@ class _Body extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final SeasonGrandPrixesResultsState state =
-        context.watch<SeasonGrandPrixesResultsCubit>().state;
+    final SeasonGrandPrixesResultsState state = context
+        .watch<SeasonGrandPrixesResultsCubit>()
+        .state;
 
     return switch (state) {
       SeasonGrandPrixesResultsStateInitial() => const LinearProgressIndicator(),
@@ -51,12 +52,11 @@ class _Body extends StatelessWidget {
                 seasonGrandPrixes[index];
 
             return GestureDetector(
-              onTap:
-                  () => _onItemPressed(
-                    context,
-                    seasonGrandPrixDetails.seasonGrandPrixId,
-                    season,
-                  ),
+              onTap: () => _onItemPressed(
+                context,
+                seasonGrandPrixDetails.seasonGrandPrixId,
+                season,
+              ),
               child: SeasonGrandPrixItem(
                 seasonGrandPrixDetails: seasonGrandPrixDetails,
               ),

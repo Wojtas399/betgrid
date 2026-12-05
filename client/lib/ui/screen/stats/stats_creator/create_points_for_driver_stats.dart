@@ -21,16 +21,15 @@ class CreatePointsForDriverStats {
     required int season,
     required String seasonDriverId,
   }) => _playerRepository.getAll().switchMap(
-    (List<Player> allPlayers) =>
-        allPlayers.isEmpty
-            ? Stream.value(null)
-            : Rx.combineLatest(
-              allPlayers.map(
-                (Player player) => _combinePlayerWithStats(player, season),
-              ),
-              (List<_PlayerWithStats> playersWithStats) =>
-                  _createPointsForDriver(seasonDriverId, playersWithStats),
+    (List<Player> allPlayers) => allPlayers.isEmpty
+        ? Stream.value(null)
+        : Rx.combineLatest(
+            allPlayers.map(
+              (Player player) => _combinePlayerWithStats(player, season),
             ),
+            (List<_PlayerWithStats> playersWithStats) =>
+                _createPointsForDriver(seasonDriverId, playersWithStats),
+          ),
   );
 
   Stream<_PlayerWithStats> _combinePlayerWithStats(Player player, int season) {
@@ -48,13 +47,12 @@ class CreatePointsForDriverStats {
           (_PlayerWithStats playerWithStats) => playerWithStats.stats != null,
         )
         .map((_PlayerWithStats playerWithStats) {
-          final double? points =
-              playerWithStats.stats!.pointsForDrivers
-                  ?.firstWhere(
-                    (pointsForDriver) =>
-                        pointsForDriver.seasonDriverId == seasonDriverId,
-                  )
-                  .points;
+          final double? points = playerWithStats.stats!.pointsForDrivers
+              ?.firstWhere(
+                (pointsForDriver) =>
+                    pointsForDriver.seasonDriverId == seasonDriverId,
+              )
+              .points;
 
           return PlayerPoints(
             player: playerWithStats.player,

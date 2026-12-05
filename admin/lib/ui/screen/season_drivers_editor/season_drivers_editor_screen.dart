@@ -16,11 +16,9 @@ class SeasonDriversEditorScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create:
-          (_) =>
-              getIt<SeasonDriversEditorCubit>()
-                ..initializeDriversListener()
-                ..initializeSeason(),
+      create: (_) => getIt<SeasonDriversEditorCubit>()
+        ..initializeDriversListener()
+        ..initializeSeason(),
       child: const _CubitStatusListener(child: SeasonDriversEditorContent()),
     );
   }
@@ -47,8 +45,8 @@ class _CubitStatusListener extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocListener<SeasonDriversEditorCubit, SeasonDriversEditorState>(
-      listenWhen:
-          (prevState, currState) => prevState.status != currState.status,
+      listenWhen: (prevState, currState) =>
+          prevState.status != currState.status,
       listener: _onStatusChanged,
       child: child,
     );

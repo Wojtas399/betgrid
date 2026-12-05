@@ -73,9 +73,8 @@ class PlayerProfileCubit extends Cubit<PlayerProfileState> {
   }
 }
 
-typedef _ListenedParams =
-    ({
-      Player? player,
-      double? totalPoints,
-      List<GrandPrixWithPoints> grandPrixesWithPoints,
-    });
+typedef _ListenedParams = ({
+  Player? player,
+  double? totalPoints,
+  List<GrandPrixWithPoints> grandPrixesWithPoints,
+});

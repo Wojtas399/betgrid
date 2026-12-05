@@ -12,10 +12,7 @@ class FirebaseBetgrid {
     required FirebaseOptions options,
     String? name,
   }) async {
-    await Firebase.initializeApp(
-      name: name,
-      options: options,
-    );
+    await Firebase.initializeApp(name: name, options: options);
     final remoteConfig = FirebaseRemoteConfig.instance;
     await remoteConfig.setConfigSettings(
       RemoteConfigSettings(

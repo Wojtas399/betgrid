@@ -21,18 +21,18 @@ class SeasonGrandPrixBetPreviewBody extends StatelessWidget {
     return isCubitLoading
         ? const Center(child: CircularProgressIndicator())
         : const SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 24),
-            child: Column(
-              children: [
-                _TotalPoints(),
-                GapVertical24(),
-                SeasonGrandPrixBetPreviewQualifications(),
-                SeasonGrandPrixBetPreviewRace(),
-              ],
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Column(
+                children: [
+                  _TotalPoints(),
+                  GapVertical24(),
+                  SeasonGrandPrixBetPreviewQualifications(),
+                  SeasonGrandPrixBetPreviewRace(),
+                ],
+              ),
             ),
-          ),
-        );
+          );
   }
 }
 

@@ -35,20 +35,19 @@ class SeasonGrandPrixesResultsCubit
   void initialize() {
     final int currentSeason = _dateService.getNow().year;
 
-    _listener = _getDetailsOfSeasonGrandPrixes(currentSeason).listen((
-      List<SeasonGrandPrixDetails> seasonGrandPrixes,
-    ) {
-      final List<SeasonGrandPrixDetails> sortedSeasonGrandPrixes = [
-        ...seasonGrandPrixes,
-      ]..sortByRoundNumber();
+    _listener = _getDetailsOfSeasonGrandPrixes(currentSeason)
+        .listen((List<SeasonGrandPrixDetails> seasonGrandPrixes) {
+          final List<SeasonGrandPrixDetails> sortedSeasonGrandPrixes = [
+            ...seasonGrandPrixes,
+          ]..sortByRoundNumber();
 
-      emit(
-        SeasonGrandPrixesResultsState.loaded(
-          season: currentSeason,
-          seasonGrandPrixes: sortedSeasonGrandPrixes,
-        ),
-      );
-    });
+          emit(
+            SeasonGrandPrixesResultsState.loaded(
+              season: currentSeason,
+              seasonGrandPrixes: sortedSeasonGrandPrixes,
+            ),
+          );
+        });
   }
 
   Stream<List<SeasonGrandPrixDetails>> _getDetailsOfSeasonGrandPrixes(
@@ -56,8 +55,9 @@ class SeasonGrandPrixesResultsCubit
   ) {
     return _seasonGrandPrixRepository.getAllFromSeason(currentSeason).switchMap(
       (Iterable<SeasonGrandPrix> seasonGrandPrixes) {
-        final List<Stream<SeasonGrandPrixDetails?>> streams =
-            seasonGrandPrixes.map(_getDetailsForSeasonGrandPrix).toList();
+        final List<Stream<SeasonGrandPrixDetails?>> streams = seasonGrandPrixes
+            .map(_getDetailsForSeasonGrandPrix)
+            .toList();
 
         return Rx.combineLatest(
           streams,
@@ -73,18 +73,17 @@ class SeasonGrandPrixesResultsCubit
     return _grandPrixBasicInfoRepository
         .getById(seasonGrandPrix.grandPrixId)
         .map(
-          (GrandPrixBasicInfo? grandPrixBasicInfo) =>
-              grandPrixBasicInfo != null
-                  ? SeasonGrandPrixDetails(
-                    seasonGrandPrixId: seasonGrandPrix.id,
-                    grandPrixId: grandPrixBasicInfo.id,
-                    grandPrixName: grandPrixBasicInfo.name,
-                    countryAlpha2Code: grandPrixBasicInfo.countryAlpha2Code,
-                    roundNumber: seasonGrandPrix.roundNumber,
-                    startDate: seasonGrandPrix.startDate,
-                    endDate: seasonGrandPrix.endDate,
-                  )
-                  : null,
+          (GrandPrixBasicInfo? grandPrixBasicInfo) => grandPrixBasicInfo != null
+              ? SeasonGrandPrixDetails(
+                  seasonGrandPrixId: seasonGrandPrix.id,
+                  grandPrixId: grandPrixBasicInfo.id,
+                  grandPrixName: grandPrixBasicInfo.name,
+                  countryAlpha2Code: grandPrixBasicInfo.countryAlpha2Code,
+                  roundNumber: seasonGrandPrix.roundNumber,
+                  startDate: seasonGrandPrix.startDate,
+                  endDate: seasonGrandPrix.endDate,
+                )
+              : null,
         );
   }
 }

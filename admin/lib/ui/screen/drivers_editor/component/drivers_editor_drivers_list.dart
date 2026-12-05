@@ -34,16 +34,15 @@ class DriversEditorDriversList extends StatelessWidget {
     );
 
     return ListView(
-      children:
-          ListTile.divideTiles(
-            context: context,
-            tiles: drivers.map(
-              (driver) => _DriverItem(
-                driver: driver,
-                onDelete: () => _deleteDriver(context, driver),
-              ),
-            ),
-          ).toList(),
+      children: ListTile.divideTiles(
+        context: context,
+        tiles: drivers.map(
+          (driver) => _DriverItem(
+            driver: driver,
+            onDelete: () => _deleteDriver(context, driver),
+          ),
+        ),
+      ).toList(),
     );
   }
 }

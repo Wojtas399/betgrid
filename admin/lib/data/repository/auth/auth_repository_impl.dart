@@ -12,10 +12,9 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Stream<AuthState> get authState$ => _dbAuthService.loggedUserId$.map(
-    (String? loggedUserId) =>
-        loggedUserId != null
-            ? const AuthStateUserIsSignedIn()
-            : const AuthStateUserIsSignedOut(),
+    (String? loggedUserId) => loggedUserId != null
+        ? const AuthStateUserIsSignedIn()
+        : const AuthStateUserIsSignedOut(),
   );
 
   @override

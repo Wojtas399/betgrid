@@ -42,21 +42,19 @@ class SeasonGrandPrixBetPointsDto {
   }
 
   Map<String, Object?> toFirestore() => {
-        SeasonGrandPrixBetPointsFields.seasonGrandPrixId: seasonGrandPrixId,
-        SeasonGrandPrixBetPointsFields.total: total,
-        SeasonGrandPrixBetPointsFields.quali: quali?.toFirestore(),
-        SeasonGrandPrixBetPointsFields.race: race?.toFirestore(),
-      };
+    SeasonGrandPrixBetPointsFields.seasonGrandPrixId: seasonGrandPrixId,
+    SeasonGrandPrixBetPointsFields.total: total,
+    SeasonGrandPrixBetPointsFields.quali: quali?.toFirestore(),
+    SeasonGrandPrixBetPointsFields.race: race?.toFirestore(),
+  };
 
   static QualiBetPointsDto? _mapQualiBetPointsFromFirestore(
     Map<String, dynamic>? json,
-  ) =>
-      json != null ? QualiBetPointsDto.fromFirestore(json: json) : null;
+  ) => json != null ? QualiBetPointsDto.fromFirestore(json: json) : null;
 
   static RaceBetPointsDto? _mapRaceBetPointsFromFirestore(
     Map<String, dynamic>? json,
-  ) =>
-      json != null ? RaceBetPointsDto.fromFirestore(json: json) : null;
+  ) => json != null ? RaceBetPointsDto.fromFirestore(json: json) : null;
 }
 
 class SeasonGrandPrixBetPointsFields {

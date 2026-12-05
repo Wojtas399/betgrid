@@ -17,8 +17,8 @@ class NewSeasonTeamDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create:
-          (_) => getIt<NewSeasonTeamDialogCubit>(param1: season)..initialize(),
+      create: (_) =>
+          getIt<NewSeasonTeamDialogCubit>(param1: season)..initialize(),
       child: const _CubitStatusListener(child: NewSeasonTeamDialogContent()),
     );
   }
@@ -46,8 +46,8 @@ class _CubitStatusListener extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocListener<NewSeasonTeamDialogCubit, NewSeasonTeamDialogState>(
-      listenWhen:
-          (prevState, currState) => prevState.status != currState.status,
+      listenWhen: (prevState, currState) =>
+          prevState.status != currState.status,
       listener: _onStatusChanged,
       child: child,
     );

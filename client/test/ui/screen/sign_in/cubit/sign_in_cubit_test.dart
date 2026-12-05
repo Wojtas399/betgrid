@@ -15,9 +15,9 @@ void main() {
   group('signInWithGoogle', () {
     blocTest<SignInCubit, SignInState>(
       'emits failure when sign-in throws',
-      setUp: () => when(
-        authRepository.signInWithGoogle,
-      ).thenThrow(Exception('no Google account')),
+      setUp: () =>
+          when(authRepository.signInWithGoogle)
+              .thenThrow(Exception('no Google account')),
       build: () => SignInCubit(authRepository),
       act: (cubit) => cubit.signInWithGoogle(),
       expect: () => [isA<SignInStateLoading>(), isA<SignInStateFailure>()],
@@ -25,9 +25,9 @@ void main() {
 
     blocTest<SignInCubit, SignInState>(
       'emits failure again on a retry that also throws',
-      setUp: () => when(
-        authRepository.signInWithGoogle,
-      ).thenThrow(Exception('no Google account')),
+      setUp: () =>
+          when(authRepository.signInWithGoogle)
+              .thenThrow(Exception('no Google account')),
       build: () => SignInCubit(authRepository),
       act: (cubit) async {
         await cubit.signInWithGoogle();

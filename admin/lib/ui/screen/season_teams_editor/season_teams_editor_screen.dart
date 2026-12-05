@@ -45,8 +45,8 @@ class _CubitStatusListener extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocListener<SeasonTeamsEditorCubit, SeasonTeamsEditorState>(
-      listenWhen:
-          (prevState, currState) => prevState.status != currState.status,
+      listenWhen: (prevState, currState) =>
+          prevState.status != currState.status,
       listener: (_, state) {
         _onStatusChanged(state.status, context);
       },

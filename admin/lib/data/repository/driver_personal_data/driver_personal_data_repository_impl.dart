@@ -68,8 +68,8 @@ class DriverPersonalDataRepositoryImpl extends Repository<DriverPersonalData>
   }
 
   Future<void> _fetchAll() async {
-    final allDriversPersonalDataDtos =
-        await _firebaseDriverPersonalDataService.fetchAll();
+    final allDriversPersonalDataDtos = await _firebaseDriverPersonalDataService
+        .fetchAll();
     if (allDriversPersonalDataDtos.isNotEmpty) {
       final allDriversPersonalData = allDriversPersonalDataDtos.map(
         _driverPersonalDataMapper.mapFromDto,

@@ -27,8 +27,10 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   Future<void> _addTeamToSeason(BuildContext context) async {
-    final int? selectedSeason =
-        context.read<SeasonTeamsEditorCubit>().state.selectedSeason;
+    final int? selectedSeason = context
+        .read<SeasonTeamsEditorCubit>()
+        .state
+        .selectedSeason;
     if (selectedSeason == null) return;
     await getIt<DialogService>().showFullScreenDialog(
       NewSeasonTeamDialog(season: selectedSeason),
@@ -61,17 +63,17 @@ class _Body extends StatelessWidget {
     return cubitStatus.isInitial
         ? const Center(child: CircularProgressIndicator())
         : const SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.only(bottom: 24),
-            child: Column(
-              children: [
-                SeasonTeamsEditorSeasonSelection(),
-                GapVertical24(),
-                SeasonTeamsEditorListOfSeasonTeams(),
-                GapVertical32(),
-              ],
+            child: Padding(
+              padding: EdgeInsets.only(bottom: 24),
+              child: Column(
+                children: [
+                  SeasonTeamsEditorSeasonSelection(),
+                  GapVertical24(),
+                  SeasonTeamsEditorListOfSeasonTeams(),
+                  GapVertical32(),
+                ],
+              ),
             ),
-          ),
-        );
+          );
   }
 }

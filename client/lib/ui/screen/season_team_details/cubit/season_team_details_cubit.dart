@@ -58,8 +58,9 @@ class SeasonTeamDetailsCubit extends Cubit<SeasonTeamDetailsState> {
     return _seasonDriverRepository
         .getBySeasonTeamId(season: season, seasonTeamId: seasonTeamId)
         .switchMap((List<SeasonDriver> seasonDrivers) {
-          final streams =
-              seasonDrivers.map(_getDetailsAboutSeasonDriver).toList();
+          final streams = seasonDrivers
+              .map(_getDetailsAboutSeasonDriver)
+              .toList();
 
           return Rx.combineLatest(
             streams,

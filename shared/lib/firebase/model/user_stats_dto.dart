@@ -50,26 +50,24 @@ class UserStatsDto {
   }
 
   Map<String, dynamic> toFirestore() => {
-        UserStatsFields.totalPoints: totalPoints,
-        UserStatsFields.bestGpPoints: bestGpPoints?.toFirestore(),
-        UserStatsFields.bestQualiPoints: bestQualiPoints?.toFirestore(),
-        UserStatsFields.bestRacePoints: bestRacePoints?.toFirestore(),
-        UserStatsFields.pointsForDrivers: _mapPointsForDriversToFirestore(
-          pointsForDrivers,
-        ),
-      };
+    UserStatsFields.totalPoints: totalPoints,
+    UserStatsFields.bestGpPoints: bestGpPoints?.toFirestore(),
+    UserStatsFields.bestQualiPoints: bestQualiPoints?.toFirestore(),
+    UserStatsFields.bestRacePoints: bestRacePoints?.toFirestore(),
+    UserStatsFields.pointsForDrivers: _mapPointsForDriversToFirestore(
+      pointsForDrivers,
+    ),
+  };
 
   static List<UserStatsPointsForDriverDto> _mapPointsForDriversFromFirestore(
     List<dynamic> jsonsList,
-  ) =>
-      jsonsList
-          .map((e) => UserStatsPointsForDriverDto.fromFirestore(json: e))
-          .toList();
+  ) => jsonsList
+      .map((e) => UserStatsPointsForDriverDto.fromFirestore(json: e))
+      .toList();
 
   static List<Map<String, dynamic>>? _mapPointsForDriversToFirestore(
     List<UserStatsPointsForDriverDto>? dtos,
-  ) =>
-      dtos?.map((e) => e.toFirestore()).toList();
+  ) => dtos?.map((e) => e.toFirestore()).toList();
 }
 
 class UserStatsFields {

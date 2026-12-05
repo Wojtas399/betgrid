@@ -5,8 +5,9 @@ class FirebaseGrandPrixBasicInfoService {
   final _firebaseCollectionsReferences = FirebaseCollectionsReferences();
 
   Future<Iterable<GrandPrixBasicInfoDto>> fetchAll() async {
-    final snapshot =
-        await _firebaseCollectionsReferences.grandPrixesBasicInfo().get();
+    final snapshot = await _firebaseCollectionsReferences
+        .grandPrixesBasicInfo()
+        .get();
     return snapshot.docs.map((doc) => doc.data()).toList();
   }
 
@@ -26,8 +27,9 @@ class FirebaseGrandPrixBasicInfoService {
       name: name,
       countryAlpha2Code: countryAlpha2Code,
     );
-    final docRef =
-        await _firebaseCollectionsReferences.grandPrixesBasicInfo().add(dto);
+    final docRef = await _firebaseCollectionsReferences
+        .grandPrixesBasicInfo()
+        .add(dto);
     final snapshot = await docRef.get();
     return snapshot.data();
   }

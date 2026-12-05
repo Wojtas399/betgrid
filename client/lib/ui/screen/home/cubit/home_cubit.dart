@@ -80,16 +80,16 @@ class HomeCubit extends Cubit<HomeState> {
       emit(
         state is HomeStateLoaded
             ? state.loaded.copyWith(
-              username: loggedUser.username,
-              avatarUrl: loggedUser.avatarUrl,
-              totalPoints: totalPoints,
-            )
+                username: loggedUser.username,
+                avatarUrl: loggedUser.avatarUrl,
+                totalPoints: totalPoints,
+              )
             : HomeStateLoaded(
-              username: loggedUser.username,
-              avatarUrl: loggedUser.avatarUrl,
-              totalPoints: totalPoints,
-              appVersion: currentAppVersion,
-            ),
+                username: loggedUser.username,
+                avatarUrl: loggedUser.avatarUrl,
+                totalPoints: totalPoints,
+                appVersion: currentAppVersion,
+              ),
       );
     }
   }
@@ -99,7 +99,10 @@ class _ListenedData extends Equatable {
   final User? loggedUserData;
   final double? totalPoints;
 
-  const _ListenedData({required this.loggedUserData, required this.totalPoints});
+  const _ListenedData({
+    required this.loggedUserData,
+    required this.totalPoints,
+  });
 
   @override
   List<Object?> get props => [loggedUserData, totalPoints];

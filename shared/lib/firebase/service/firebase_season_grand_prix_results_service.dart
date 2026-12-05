@@ -65,17 +65,18 @@ class FirebaseSeasonGrandPrixResultsService {
     bool? wasThereSafetyCar,
     bool? wasThereRedFlag,
   }) async {
-    final docRef =
-        _firebaseCollectionReferences.seasonGrandPrixesResults(season).doc(id);
+    final docRef = _firebaseCollectionReferences
+        .seasonGrandPrixesResults(season)
+        .doc(id);
     await docRef.update({
       SeasonGrandPrixResultsFields.qualiStandingsBySeasonDriverIds:
-            ?qualiStandingsBySeasonDriverIds,
+          ?qualiStandingsBySeasonDriverIds,
       SeasonGrandPrixResultsFields.p1SeasonDriverId: ?p1SeasonDriverId,
       SeasonGrandPrixResultsFields.p2SeasonDriverId: ?p2SeasonDriverId,
       SeasonGrandPrixResultsFields.p3SeasonDriverId: ?p3SeasonDriverId,
       SeasonGrandPrixResultsFields.p10SeasonDriverId: ?p10SeasonDriverId,
       SeasonGrandPrixResultsFields.fastestLapSeasonDriverId:
-            ?fastestLapSeasonDriverId,
+          ?fastestLapSeasonDriverId,
       SeasonGrandPrixResultsFields.dnfSeasonDriverIds: ?dnfSeasonDriverIds,
       SeasonGrandPrixResultsFields.wasThereSafetyCar: ?wasThereSafetyCar,
       SeasonGrandPrixResultsFields.wasThereRedFlag: ?wasThereRedFlag,

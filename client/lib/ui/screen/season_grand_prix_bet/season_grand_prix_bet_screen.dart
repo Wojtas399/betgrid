@@ -22,14 +22,13 @@ class SeasonGrandPrixBetScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create:
-          (_) => getIt<SeasonGrandPrixBetCubit>(
-            param1: SeasonGrandPrixBetCubitParams(
-              season: season,
-              seasonGrandPrixId: seasonGrandPrixId,
-              playerId: playerId,
-            ),
-          )..initialize(),
+      create: (_) => getIt<SeasonGrandPrixBetCubit>(
+        param1: SeasonGrandPrixBetCubitParams(
+          season: season,
+          seasonGrandPrixId: seasonGrandPrixId,
+          playerId: playerId,
+        ),
+      )..initialize(),
       child: const SeasonGrandPrixBetContent(),
     );
   }

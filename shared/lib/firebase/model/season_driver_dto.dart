@@ -28,10 +28,10 @@ class SeasonDriverDto {
   }
 
   Map<String, dynamic> toFirestore() => {
-        SeasonDriverFields.driverId: driverId,
-        SeasonDriverFields.driverNumber: driverNumber,
-        SeasonDriverFields.seasonTeamId: seasonTeamId,
-      };
+    SeasonDriverFields.driverId: driverId,
+    SeasonDriverFields.driverNumber: driverNumber,
+    SeasonDriverFields.seasonTeamId: seasonTeamId,
+  };
 }
 
 class SeasonDriverFields {

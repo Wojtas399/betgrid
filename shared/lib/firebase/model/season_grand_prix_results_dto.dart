@@ -55,19 +55,19 @@ class SeasonGrandPrixResultsDto {
   }
 
   Map<String, dynamic> toFirestore() => {
-        SeasonGrandPrixResultsFields.seasonGrandPrixId: seasonGrandPrixId,
-        SeasonGrandPrixResultsFields.qualiStandingsBySeasonDriverIds:
-            qualiStandingsBySeasonDriverIds,
-        SeasonGrandPrixResultsFields.p1SeasonDriverId: p1SeasonDriverId,
-        SeasonGrandPrixResultsFields.p2SeasonDriverId: p2SeasonDriverId,
-        SeasonGrandPrixResultsFields.p3SeasonDriverId: p3SeasonDriverId,
-        SeasonGrandPrixResultsFields.p10SeasonDriverId: p10SeasonDriverId,
-        SeasonGrandPrixResultsFields.fastestLapSeasonDriverId:
-            fastestLapSeasonDriverId,
-        SeasonGrandPrixResultsFields.dnfSeasonDriverIds: dnfSeasonDriverIds,
-        SeasonGrandPrixResultsFields.wasThereSafetyCar: wasThereSafetyCar,
-        SeasonGrandPrixResultsFields.wasThereRedFlag: wasThereRedFlag,
-      };
+    SeasonGrandPrixResultsFields.seasonGrandPrixId: seasonGrandPrixId,
+    SeasonGrandPrixResultsFields.qualiStandingsBySeasonDriverIds:
+        qualiStandingsBySeasonDriverIds,
+    SeasonGrandPrixResultsFields.p1SeasonDriverId: p1SeasonDriverId,
+    SeasonGrandPrixResultsFields.p2SeasonDriverId: p2SeasonDriverId,
+    SeasonGrandPrixResultsFields.p3SeasonDriverId: p3SeasonDriverId,
+    SeasonGrandPrixResultsFields.p10SeasonDriverId: p10SeasonDriverId,
+    SeasonGrandPrixResultsFields.fastestLapSeasonDriverId:
+        fastestLapSeasonDriverId,
+    SeasonGrandPrixResultsFields.dnfSeasonDriverIds: dnfSeasonDriverIds,
+    SeasonGrandPrixResultsFields.wasThereSafetyCar: wasThereSafetyCar,
+    SeasonGrandPrixResultsFields.wasThereRedFlag: wasThereRedFlag,
+  };
 }
 
 class SeasonGrandPrixResultsFields {

@@ -38,10 +38,8 @@ class _NameState extends State<_Name> {
         .read<NewDriverDialogCubit>()
         .stream
         .map(
-          (NewDriverDialogState state) => (
-            cubitStateStatus: state.status,
-            isEmpty: state.isNameEmpty,
-          ),
+          (NewDriverDialogState state) =>
+              (cubitStateStatus: state.status, isEmpty: state.isNameEmpty),
         )
         .listen(_manageListenedParams);
     super.initState();
@@ -106,10 +104,8 @@ class _SurnameState extends State<_Surname> {
         .read<NewDriverDialogCubit>()
         .stream
         .map(
-          (NewDriverDialogState state) => (
-            cubitStateStatus: state.status,
-            isEmpty: state.isSurnameEmpty,
-          ),
+          (NewDriverDialogState state) =>
+              (cubitStateStatus: state.status, isEmpty: state.isSurnameEmpty),
         )
         .listen(_manageListenedParams);
     super.initState();
@@ -152,5 +148,7 @@ class _SurnameState extends State<_Surname> {
   }
 }
 
-typedef _TextFieldListenedParams =
-    ({NewDriverDialogStateStatus cubitStateStatus, bool isEmpty});
+typedef _TextFieldListenedParams = ({
+  NewDriverDialogStateStatus cubitStateStatus,
+  bool isEmpty,
+});

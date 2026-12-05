@@ -53,10 +53,9 @@ class CreatePointsHistoryStats {
         return Stream.value(null);
       }
       final playersIds = data.allPlayers.map((p) => p.id).toList();
-      final finishedSeasonGrandPrixesIds =
-          data.finishedSeasonGrandPrixes
-              .map((grandPrix) => grandPrix.id)
-              .toList();
+      final finishedSeasonGrandPrixesIds = data.finishedSeasonGrandPrixes
+          .map((grandPrix) => grandPrix.id)
+          .toList();
       return Rx.combineLatest3(
         Stream.value(data.allPlayers),
         Stream.value(data.finishedSeasonGrandPrixes),
@@ -94,10 +93,9 @@ class CreatePointsHistoryStats {
       if (loggedUser == null || data.finishedSeasonGrandPrixes.isEmpty) {
         return Stream.value(null);
       }
-      final finishedSeasonGrandPrixesIds =
-          data.finishedSeasonGrandPrixes
-              .map((grandPrix) => grandPrix.id)
-              .toList();
+      final finishedSeasonGrandPrixesIds = data.finishedSeasonGrandPrixes
+          .map((grandPrix) => grandPrix.id)
+          .toList();
       return Rx.combineLatest3(
         Stream.value(loggedUser),
         Stream.value(data.finishedSeasonGrandPrixes),
@@ -128,27 +126,24 @@ class CreatePointsHistoryStats {
     ]..sortByRoundNumber();
     final List<PointsHistoryGrandPrix> chartGrandPrixes = [];
     for (final seasonGp in sortedFinishedSeasonGrandPrixes) {
-      final List<PointsHistoryPlayerPoints> playersPointsForGp =
-          data.players.map((Player player) {
-            final gpBetPoints = data.seasonGrandPrixesBetPoints
-                .firstWhereOrNull(
-                  (SeasonGrandPrixBetPoints? gpBetPoints) =>
-                      gpBetPoints?.playerId == player.id &&
-                      gpBetPoints?.seasonGrandPrixId == seasonGp.id,
-                );
-            final double pointsFromPreviousGrandPrixes =
-                chartGrandPrixes.isNotEmpty
-                    ? chartGrandPrixes.last.playersPoints
-                        .firstWhere((el) => el.playerId == player.id)
-                        .points
-                    : 0;
-            return PointsHistoryPlayerPoints(
-              playerId: player.id,
-              points:
-                  pointsFromPreviousGrandPrixes +
-                  (gpBetPoints?.totalPoints ?? 0.0),
-            );
-          }).toList();
+      final List<PointsHistoryPlayerPoints>
+      playersPointsForGp = data.players.map((Player player) {
+        final gpBetPoints = data.seasonGrandPrixesBetPoints.firstWhereOrNull(
+          (SeasonGrandPrixBetPoints? gpBetPoints) =>
+              gpBetPoints?.playerId == player.id &&
+              gpBetPoints?.seasonGrandPrixId == seasonGp.id,
+        );
+        final double pointsFromPreviousGrandPrixes = chartGrandPrixes.isNotEmpty
+            ? chartGrandPrixes.last.playersPoints
+                  .firstWhere((el) => el.playerId == player.id)
+                  .points
+            : 0;
+        return PointsHistoryPlayerPoints(
+          playerId: player.id,
+          points:
+              pointsFromPreviousGrandPrixes + (gpBetPoints?.totalPoints ?? 0.0),
+        );
+      }).toList();
       chartGrandPrixes.add(
         PointsHistoryGrandPrix(
           roundNumber: seasonGp.roundNumber,
@@ -161,20 +156,18 @@ class CreatePointsHistoryStats {
 
   Stream<Player?> _getLoggedUser() {
     return _authRepository.loggedUserId$.switchMap(
-      (String? loggedUserId) =>
-          loggedUserId == null
-              ? Stream.value(null)
-              : _playerRepository.getById(loggedUserId),
+      (String? loggedUserId) => loggedUserId == null
+          ? Stream.value(null)
+          : _playerRepository.getById(loggedUserId),
     );
   }
 }
 
-typedef _StatsData =
-    ({
-      Iterable<Player> players,
-      Iterable<SeasonGrandPrix> seasonGrandPrixes,
-      Iterable<SeasonGrandPrixBetPoints> seasonGrandPrixesBetPoints,
-    });
+typedef _StatsData = ({
+  Iterable<Player> players,
+  Iterable<SeasonGrandPrix> seasonGrandPrixes,
+  Iterable<SeasonGrandPrixBetPoints> seasonGrandPrixesBetPoints,
+});
 
 extension _SeasonGrandPrixesListX on List<SeasonGrandPrix> {
   void sortByRoundNumber() {

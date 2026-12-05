@@ -115,12 +115,9 @@ sealed class SeasonGrandPrixResultsEditorState
 
       final List<String> originalDnfSeasonDriverIds =
           originalSeasonGrandPrixResults.dnfSeasonDriverIds ?? [];
-      final List<String> newDnfSeasonDriverIds =
-          state.raceForm.dnfSeasonDrivers
-              .map(
-                (DriverDetails driverDetails) => driverDetails.seasonDriverId,
-              )
-              .toList();
+      final List<String> newDnfSeasonDriverIds = state.raceForm.dnfSeasonDrivers
+          .map((DriverDetails driverDetails) => driverDetails.seasonDriverId)
+          .toList();
 
       if (originalDnfSeasonDriverIds.length != newDnfSeasonDriverIds.length) {
         return true;

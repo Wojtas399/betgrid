@@ -34,16 +34,15 @@ class GrandPrixesEditorGrandPrixesList extends StatelessWidget {
     );
 
     return ListView(
-      children:
-          ListTile.divideTiles(
-            context: context,
-            tiles: grandPrixes.map(
-              (grandPrix) => _GrandPrixItem(
-                grandPrix: grandPrix,
-                onDelete: () => _deleteGrandPrix(context, grandPrix),
-              ),
-            ),
-          ).toList(),
+      children: ListTile.divideTiles(
+        context: context,
+        tiles: grandPrixes.map(
+          (grandPrix) => _GrandPrixItem(
+            grandPrix: grandPrix,
+            onDelete: () => _deleteGrandPrix(context, grandPrix),
+          ),
+        ),
+      ).toList(),
     );
   }
 }

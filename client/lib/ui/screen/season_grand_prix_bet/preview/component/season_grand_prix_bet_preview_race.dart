@@ -81,14 +81,12 @@ class _P1 extends StatelessWidget {
       label: 'P1',
       labelColor: context.customColors?.p1,
       betStatus: bet?.status,
-      betChild:
-          bet?.betDriver != null
-              ? DriverDescription(driverDetails: bet!.betDriver!)
-              : const NoText(),
-      resultsChild:
-          bet?.resultDriver != null
-              ? DriverDescription(driverDetails: bet!.resultDriver!)
-              : const NoText(),
+      betChild: bet?.betDriver != null
+          ? DriverDescription(driverDetails: bet!.betDriver!)
+          : const NoText(),
+      resultsChild: bet?.resultDriver != null
+          ? DriverDescription(driverDetails: bet!.resultDriver!)
+          : const NoText(),
       points: bet?.points,
     );
   }
@@ -107,14 +105,12 @@ class _P2 extends StatelessWidget {
       label: 'P2',
       labelColor: context.customColors?.p2,
       betStatus: bet?.status,
-      betChild:
-          bet?.betDriver != null
-              ? DriverDescription(driverDetails: bet!.betDriver!)
-              : const NoText(),
-      resultsChild:
-          bet?.resultDriver != null
-              ? DriverDescription(driverDetails: bet!.resultDriver!)
-              : const NoText(),
+      betChild: bet?.betDriver != null
+          ? DriverDescription(driverDetails: bet!.betDriver!)
+          : const NoText(),
+      resultsChild: bet?.resultDriver != null
+          ? DriverDescription(driverDetails: bet!.resultDriver!)
+          : const NoText(),
       points: bet?.points,
     );
   }
@@ -134,14 +130,12 @@ class _P3 extends StatelessWidget {
       label: 'P3',
       labelColor: context.customColors?.p3,
       betStatus: bet?.status,
-      betChild:
-          bet?.betDriver != null
-              ? DriverDescription(driverDetails: bet!.betDriver!)
-              : const NoText(),
-      resultsChild:
-          bet?.resultDriver != null
-              ? DriverDescription(driverDetails: bet!.resultDriver!)
-              : const NoText(),
+      betChild: bet?.betDriver != null
+          ? DriverDescription(driverDetails: bet!.betDriver!)
+          : const NoText(),
+      resultsChild: bet?.resultDriver != null
+          ? DriverDescription(driverDetails: bet!.resultDriver!)
+          : const NoText(),
       points: bet?.points,
     );
   }
@@ -159,14 +153,12 @@ class _P10 extends StatelessWidget {
     return SeasonGrandPrixBetPreviewItem(
       label: 'P10',
       betStatus: bet?.status,
-      betChild:
-          bet?.betDriver != null
-              ? DriverDescription(driverDetails: bet!.betDriver!)
-              : const NoText(),
-      resultsChild:
-          bet?.resultDriver != null
-              ? DriverDescription(driverDetails: bet!.resultDriver!)
-              : const NoText(),
+      betChild: bet?.betDriver != null
+          ? DriverDescription(driverDetails: bet!.betDriver!)
+          : const NoText(),
+      resultsChild: bet?.resultDriver != null
+          ? DriverDescription(driverDetails: bet!.resultDriver!)
+          : const NoText(),
       points: bet?.points,
     );
   }
@@ -184,14 +176,12 @@ class _FastestLap extends StatelessWidget {
     return SeasonGrandPrixBetPreviewItem(
       label: context.str.fastestLap,
       betStatus: bet?.status,
-      betChild:
-          bet?.betDriver != null
-              ? DriverDescription(driverDetails: bet!.betDriver!)
-              : const NoText(),
-      resultsChild:
-          bet?.resultDriver != null
-              ? DriverDescription(driverDetails: bet!.resultDriver!)
-              : const NoText(),
+      betChild: bet?.betDriver != null
+          ? DriverDescription(driverDetails: bet!.betDriver!)
+          : const NoText(),
+      resultsChild: bet?.resultDriver != null
+          ? DriverDescription(driverDetails: bet!.resultDriver!)
+          : const NoText(),
       points: bet?.points,
     );
   }
@@ -216,10 +206,9 @@ class _DnfDrivers extends StatelessWidget {
           if (betDnfDrivers != null)
             ...betDnfDrivers
                 .map(
-                  (driver) =>
-                      driver != null
-                          ? DriverDescription(driverDetails: driver)
-                          : const NoText(),
+                  (driver) => driver != null
+                      ? DriverDescription(driverDetails: driver)
+                      : const NoText(),
                 )
                 .separated(const GapVertical8())
           else
@@ -231,10 +220,9 @@ class _DnfDrivers extends StatelessWidget {
           if (resultDnfDrivers?.isNotEmpty == true)
             ...?resultDnfDrivers
                 ?.map(
-                  (driver) =>
-                      driver != null
-                          ? DriverDescription(driverDetails: driver)
-                          : const NoText(),
+                  (driver) => driver != null
+                      ? DriverDescription(driverDetails: driver)
+                      : const NoText(),
                 )
                 .separated(const GapVertical8())
           else
@@ -260,14 +248,12 @@ class _SafetyCar extends StatelessWidget {
     return SeasonGrandPrixBetPreviewItem(
       label: context.str.safetyCar,
       betStatus: bet?.status,
-      betChild:
-          betSafetyCarStr != null
-              ? BodyMedium(betSafetyCarStr)
-              : const GrandPrixBetNoDataField(),
-      resultsChild:
-          resultsSafetyCarStr != null
-              ? Text(resultsSafetyCarStr)
-              : const GrandPrixBetNoDataField(),
+      betChild: betSafetyCarStr != null
+          ? BodyMedium(betSafetyCarStr)
+          : const GrandPrixBetNoDataField(),
+      resultsChild: resultsSafetyCarStr != null
+          ? Text(resultsSafetyCarStr)
+          : const GrandPrixBetNoDataField(),
       points: bet?.points,
     );
   }
@@ -287,14 +273,12 @@ class _RedFlag extends StatelessWidget {
     return SeasonGrandPrixBetPreviewItem(
       label: context.str.redFlag,
       betStatus: bet?.status,
-      betChild:
-          betRedFlagStr != null
-              ? Text(betRedFlagStr)
-              : const GrandPrixBetNoDataField(),
-      resultsChild:
-          resultsRedFlagStr != null
-              ? Text(resultsRedFlagStr)
-              : const GrandPrixBetNoDataField(),
+      betChild: betRedFlagStr != null
+          ? Text(betRedFlagStr)
+          : const GrandPrixBetNoDataField(),
+      resultsChild: resultsRedFlagStr != null
+          ? Text(resultsRedFlagStr)
+          : const GrandPrixBetNoDataField(),
       points: bet?.points,
     );
   }

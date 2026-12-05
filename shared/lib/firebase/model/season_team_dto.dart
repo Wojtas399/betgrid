@@ -46,16 +46,16 @@ class SeasonTeamDto {
   }
 
   Map<String, dynamic> toFirestore() => {
-        SeasonTeamFields.shortName: shortName,
-        SeasonTeamFields.fullName: fullName,
-        SeasonTeamFields.teamChief: teamChief,
-        SeasonTeamFields.technicalChief: technicalChief,
-        SeasonTeamFields.chassis: chassis,
-        SeasonTeamFields.powerUnit: powerUnit,
-        SeasonTeamFields.baseHexColor: baseHexColor,
-        SeasonTeamFields.logoImgName: logoImgName,
-        SeasonTeamFields.carImgName: carImgName,
-      };
+    SeasonTeamFields.shortName: shortName,
+    SeasonTeamFields.fullName: fullName,
+    SeasonTeamFields.teamChief: teamChief,
+    SeasonTeamFields.technicalChief: technicalChief,
+    SeasonTeamFields.chassis: chassis,
+    SeasonTeamFields.powerUnit: powerUnit,
+    SeasonTeamFields.baseHexColor: baseHexColor,
+    SeasonTeamFields.logoImgName: logoImgName,
+    SeasonTeamFields.carImgName: carImgName,
+  };
 }
 
 class SeasonTeamFields {

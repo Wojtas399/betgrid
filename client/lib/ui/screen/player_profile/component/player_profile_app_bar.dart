@@ -32,33 +32,33 @@ class PlayerProfileAppBar extends SliverAppBar {
 
         return player != null
             ? FlexibleSpaceBar(
-              title: TitleLarge(
-                player.username,
-                color: Theme.of(context).canvasColor,
-              ),
-              centerTitle: true,
-              titlePadding: const EdgeInsets.symmetric(
-                vertical: 16,
-                horizontal: 0,
-              ),
-              background: LayoutBuilder(
-                builder: (_, BoxConstraints constraints) {
-                  final double avatarSize = constraints.maxHeight * 0.55;
+                title: TitleLarge(
+                  player.username,
+                  color: Theme.of(context).canvasColor,
+                ),
+                centerTitle: true,
+                titlePadding: const EdgeInsets.symmetric(
+                  vertical: 16,
+                  horizontal: 0,
+                ),
+                background: LayoutBuilder(
+                  builder: (_, BoxConstraints constraints) {
+                    final double avatarSize = constraints.maxHeight * 0.55;
 
-                  return Center(
-                    child: SizedBox(
-                      width: avatarSize,
-                      height: avatarSize,
-                      child: Avatar(
-                        avatarUrl: player.avatarUrl,
-                        username: player.username,
-                        usernameFontSize: 56,
+                    return Center(
+                      child: SizedBox(
+                        width: avatarSize,
+                        height: avatarSize,
+                        child: Avatar(
+                          avatarUrl: player.avatarUrl,
+                          username: player.username,
+                          usernameFontSize: 56,
+                        ),
                       ),
-                    ),
-                  );
-                },
-              ),
-            )
+                    );
+                  },
+                ),
+              )
             : const CircularProgressIndicator();
       },
     ),
