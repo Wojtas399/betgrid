@@ -17,10 +17,8 @@ class NewSeasonGrandPrixDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create:
-          (_) =>
-              getIt<NewSeasonGrandPrixDialogCubit>(param1: season)
-                ..initialize(),
+      create: (_) =>
+          getIt<NewSeasonGrandPrixDialogCubit>(param1: season)..initialize(),
       child: const _CubitStatusListener(
         child: NewSeasonGrandPrixDialogContent(),
       ),
@@ -61,8 +59,8 @@ class _CubitStatusListener extends StatelessWidget {
       NewSeasonGrandPrixDialogCubit,
       NewSeasonGrandPrixDialogState
     >(
-      listenWhen:
-          (prevState, currState) => prevState.status != currState.status,
+      listenWhen: (prevState, currState) =>
+          prevState.status != currState.status,
       listener: _onStatusChanged,
       child: child,
     );

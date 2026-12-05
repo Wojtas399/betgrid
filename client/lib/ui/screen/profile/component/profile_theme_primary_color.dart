@@ -33,9 +33,8 @@ class ProfileThemePrimaryColor extends StatelessWidget {
           const GapVertical24(),
           ThemePrimaryColorSelection(
             selectedColor: themePrimaryColor,
-            onColorSelected:
-                (user.ThemePrimaryColor color) =>
-                    _onPrimaryColorChanged(color, context),
+            onColorSelected: (user.ThemePrimaryColor color) =>
+                _onPrimaryColorChanged(color, context),
           ),
         ],
       ),

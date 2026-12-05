@@ -28,14 +28,14 @@ class SeasonGrandPrixBetEditorDriverField extends StatelessWidget {
     children: [
       label != null
           ? Expanded(
-            flex: 1,
-            child: LabelLarge(
-              label!,
-              textAlign: TextAlign.center,
-              fontWeight: FontWeight.bold,
-              color: labelColor,
-            ),
-          )
+              flex: 1,
+              child: LabelLarge(
+                label!,
+                textAlign: TextAlign.center,
+                fontWeight: FontWeight.bold,
+                color: labelColor,
+              ),
+            )
           : const SizedBox(width: 8),
       Expanded(
         flex: 5,
@@ -73,7 +73,7 @@ class _DriverSelectionFormField extends StatelessWidget {
     );
 
     return DropdownButtonFormField<String>(
-      value: selectedSeasonDriverId,
+      initialValue: selectedSeasonDriverId,
       isDense: false,
       decoration: InputDecoration(
         enabledBorder: InputBorder.none,
@@ -97,10 +97,9 @@ class _DriverSelectionFormField extends StatelessWidget {
           return DropdownMenuItem(
             value: driverDetails.seasonDriverId,
             child: Container(
-              color:
-                  driverDetails.seasonDriverId == selectedSeasonDriverId
-                      ? context.colorScheme.primaryContainer
-                      : null,
+              color: driverDetails.seasonDriverId == selectedSeasonDriverId
+                  ? context.colorScheme.primaryContainer
+                  : null,
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -119,13 +118,12 @@ class _DriverSelectionFormField extends StatelessWidget {
           );
         }),
       ],
-      selectedItemBuilder:
-          (_) => [
-            ...?allDriversDetails?.map(
-              (DriverDetails driverDetails) =>
-                  DriverDescription(driverDetails: driverDetails),
-            ),
-          ],
+      selectedItemBuilder: (_) => [
+        ...?allDriversDetails?.map(
+          (DriverDetails driverDetails) =>
+              DriverDescription(driverDetails: driverDetails),
+        ),
+      ],
       onChanged: _onSeasonDriverSelected,
     );
   }

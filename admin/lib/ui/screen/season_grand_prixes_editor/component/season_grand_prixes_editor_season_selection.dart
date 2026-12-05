@@ -40,19 +40,19 @@ class _DropdownButton extends StatelessWidget {
 
     return currentSeason != null && selectedSeason != null
         ? DropdownButtonFormField(
-          value: selectedSeason,
-          items: [
-            DropdownMenuItem(
-              value: currentSeason,
-              child: Text('$currentSeason'),
-            ),
-            DropdownMenuItem(
-              value: currentSeason + 1,
-              child: Text('${currentSeason + 1}'),
-            ),
-          ],
-          onChanged: (int? value) => _onChanged(context, value),
-        )
+            initialValue: selectedSeason,
+            items: [
+              DropdownMenuItem(
+                value: currentSeason,
+                child: Text('$currentSeason'),
+              ),
+              DropdownMenuItem(
+                value: currentSeason + 1,
+                child: Text('${currentSeason + 1}'),
+              ),
+            ],
+            onChanged: (int? value) => _onChanged(context, value),
+          )
         : const CircularProgressIndicator();
   }
 }

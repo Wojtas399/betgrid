@@ -33,10 +33,10 @@ class DialogService {
         getIt<AppRouter>().navigatorKey.currentContext;
     return context != null
         ? await showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder: (_) => ConfirmationDialog(title: title, message: message),
-        )
+            context: context,
+            barrierDismissible: false,
+            builder: (_) => ConfirmationDialog(title: title, message: message),
+          )
         : null;
   }
 
@@ -59,12 +59,10 @@ class DialogService {
       pageBuilder: (_, a1, a2) => Dialog.fullscreen(child: dialog),
       transitionBuilder: (BuildContext context, anim1, anim2, child) {
         return SlideTransition(
-          position: Tween(
-            begin: const Offset(0.0, 1.0),
-            end: Offset.zero,
-          ).animate(
-            CurvedAnimation(parent: anim1, curve: Curves.easeInOutQuart),
-          ),
+          position: Tween(begin: const Offset(0.0, 1.0), end: Offset.zero)
+              .animate(
+                CurvedAnimation(parent: anim1, curve: Curves.easeInOutQuart),
+              ),
           child: child,
         );
       },
@@ -81,17 +79,16 @@ class DialogService {
     if (context != null) {
       await showDialog(
         context: context,
-        builder:
-            (_) => AlertDialog(
-              title: Text(title),
-              content: Text(message),
-              actions: [
-                TextButton(
-                  onPressed: context.maybePop,
-                  child: Text(context.str.close),
-                ),
-              ],
+        builder: (_) => AlertDialog(
+          title: Text(title),
+          content: Text(message),
+          actions: [
+            TextButton(
+              onPressed: context.maybePop,
+              child: Text(context.str.close),
             ),
+          ],
+        ),
       );
     }
   }

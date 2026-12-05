@@ -27,10 +27,9 @@ class CreateLoggedUserPointsForDriversStats {
   Stream<List<PointsForDriver>?> call({required int season}) {
     return _authRepository.loggedUserId$
         .switchMap(
-          (String? loggedUserId) =>
-              loggedUserId != null
-                  ? _getPointsForDriversFromStats(loggedUserId, season)
-                  : Stream.value(null),
+          (String? loggedUserId) => loggedUserId != null
+              ? _getPointsForDriversFromStats(loggedUserId, season)
+              : Stream.value(null),
         )
         .switchMap((
           List<PlayerStatsPointsForDriver>? pointsForDriversFromStats,

@@ -28,21 +28,19 @@ class StatsPlayersPointsForDriver extends StatelessWidget {
     }
     final playersPoints = [...?playersPointsForDriver];
     playersPoints.sort(
-      (p1, p2) =>
-          p1.points != p2.points
-              ? p2.points.compareTo(p1.points)
-              : p2.player.username.compareTo(p1.player.username),
+      (p1, p2) => p1.points != p2.points
+          ? p2.points.compareTo(p1.points)
+          : p2.player.username.compareTo(p1.player.username),
     );
     return Column(
-      children:
-          playersPoints
-              .map(
-                (playerPoints) => _PlayerInfo(
-                  player: playerPoints.player,
-                  points: playerPoints.points,
-                ),
-              )
-              .toList(),
+      children: playersPoints
+          .map(
+            (playerPoints) => _PlayerInfo(
+              player: playerPoints.player,
+              points: playerPoints.points,
+            ),
+          )
+          .toList(),
     );
   }
 }

@@ -27,30 +27,27 @@ class SeasonGrandPrixBetEditorDnfDriversSelectionDialog
         surfaceTintColor: context.colorScheme.surfaceContainerHighest,
       ),
       body: SafeArea(
-        child:
-            allDrivers != null
-                ? Column(
-                  children: [
-                    Container(
-                      color: context.colorScheme.surfaceContainerHighest,
-                      width: double.infinity,
-                      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-                      child: Column(
-                        children: [
-                          BodyMedium(
-                            context.str.seasonGrandPrixBetEditorDnfSubtitle,
-                            textAlign: TextAlign.center,
-                          ),
-                          const _SelectedDrivers(),
-                        ],
-                      ),
+        child: allDrivers != null
+            ? Column(
+                children: [
+                  Container(
+                    color: context.colorScheme.surfaceContainerHighest,
+                    width: double.infinity,
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                    child: Column(
+                      children: [
+                        BodyMedium(
+                          context.str.seasonGrandPrixBetEditorDnfSubtitle,
+                          textAlign: TextAlign.center,
+                        ),
+                        const _SelectedDrivers(),
+                      ],
                     ),
-                    Expanded(
-                      child: _ListOfDriversToSelect(drivers: allDrivers),
-                    ),
-                  ],
-                )
-                : const _NoDriversInfo(),
+                  ),
+                  Expanded(child: _ListOfDriversToSelect(drivers: allDrivers)),
+                ],
+              )
+            : const _NoDriversInfo(),
       ),
     );
   }
@@ -78,10 +75,9 @@ class _SelectedDrivers extends StatelessWidget {
                     height: 24,
                     width: 24,
                     child: IconButton(
-                      onPressed:
-                          () => context
-                              .read<SeasonGrandPrixBetEditorCubit>()
-                              .onDnfDriverRemoved(driver.seasonDriverId),
+                      onPressed: () => context
+                          .read<SeasonGrandPrixBetEditorCubit>()
+                          .onDnfDriverRemoved(driver.seasonDriverId),
                       iconSize: 16,
                       padding: EdgeInsets.zero,
                       icon: const Icon(Icons.close),
@@ -124,10 +120,9 @@ class _ListOfDriversToSelect extends StatelessWidget {
                     (DriverDetails driver) => _DriverItem(
                       driver: driver,
                       isDisabled: dnfDrivers.length == 3,
-                      onTap:
-                          () => context
-                              .read<SeasonGrandPrixBetEditorCubit>()
-                              .onDnfDriverSelected(driver.seasonDriverId),
+                      onTap: () => context
+                          .read<SeasonGrandPrixBetEditorCubit>()
+                          .onDnfDriverSelected(driver.seasonDriverId),
                     ),
                   )
                   .separated(const SizedBox(height: 16)),

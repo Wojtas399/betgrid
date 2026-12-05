@@ -6,6 +6,10 @@ class SignInStateLoading extends SignInState {
   const SignInStateLoading();
 }
 
+class SignInStateFailure extends SignInState {
+  const SignInStateFailure();
+}
+
 class SignInStateCompleted extends SignInState {
   const SignInStateCompleted();
 }

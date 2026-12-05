@@ -16,11 +16,9 @@ class SeasonGrandPrixesEditorScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create:
-          (_) =>
-              getIt<SeasonGrandPrixesEditorCubit>()
-                ..initializeSeason()
-                ..initializeGrandPrixes(),
+      create: (_) => getIt<SeasonGrandPrixesEditorCubit>()
+        ..initializeSeason()
+        ..initializeGrandPrixes(),
       child: const _CubitStatusListener(
         child: SeasonGrandPrixesEditorContent(),
       ),
@@ -57,8 +55,8 @@ class _CubitStatusListener extends StatelessWidget {
       SeasonGrandPrixesEditorCubit,
       SeasonGrandPrixesEditorState
     >(
-      listenWhen:
-          (prevState, currState) => prevState.status != currState.status,
+      listenWhen: (prevState, currState) =>
+          prevState.status != currState.status,
       listener: _onStatusChanged,
       child: child,
     );

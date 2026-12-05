@@ -96,10 +96,9 @@ class _FastestLap extends StatelessWidget {
 
     return SeasonGrandPrixBetEditorDriverField(
       selectedSeasonDriverId: fastestLapSeasonDriverId,
-      onSeasonDriverSelected:
-          context
-              .read<SeasonGrandPrixBetEditorCubit>()
-              .onRaceFastestLapDriverChanged,
+      onSeasonDriverSelected: context
+          .read<SeasonGrandPrixBetEditorCubit>()
+          .onRaceFastestLapDriverChanged,
     );
   }
 }
@@ -162,10 +161,9 @@ class _SafetyCar extends StatelessWidget {
 
     return SeasonGrandPrixBetEditorBooleanField(
       selectedValue: willBeSafetyCar,
-      onValueSelected:
-          context
-              .read<SeasonGrandPrixBetEditorCubit>()
-              .onSafetyCarPredictionChanged,
+      onValueSelected: context
+          .read<SeasonGrandPrixBetEditorCubit>()
+          .onSafetyCarPredictionChanged,
     );
   }
 }
@@ -182,10 +180,9 @@ class _RedFlag extends StatelessWidget {
 
     return SeasonGrandPrixBetEditorBooleanField(
       selectedValue: willBeRedFlag,
-      onValueSelected:
-          context
-              .read<SeasonGrandPrixBetEditorCubit>()
-              .onRedFlagPredictionChanged,
+      onValueSelected: context
+          .read<SeasonGrandPrixBetEditorCubit>()
+          .onRedFlagPredictionChanged,
     );
   }
 }

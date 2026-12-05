@@ -22,10 +22,9 @@ class SeasonGrandPrixBetEditorAppBar extends StatelessWidget
     return AppBar(
       centerTitle: false,
       title: Text(context.str.seasonGrandPrixBetEditorScreenTitle),
-      actions:
-          cubitStatus.isInitial
-              ? null
-              : [const _SaveButton(), const GapHorizontal16()],
+      actions: cubitStatus.isInitial
+          ? null
+          : [const _SaveButton(), const GapHorizontal16()],
     );
   }
 }
@@ -40,8 +39,9 @@ class _SaveButton extends StatelessWidget {
     );
 
     return FilledButton(
-      onPressed:
-          canSave ? context.read<SeasonGrandPrixBetEditorCubit>().submit : null,
+      onPressed: canSave
+          ? context.read<SeasonGrandPrixBetEditorCubit>().submit
+          : null,
       child: Text(context.str.save),
     );
   }

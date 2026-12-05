@@ -124,12 +124,11 @@ class SeasonGrandPrixBetPreviewCubit
           seasonGrandPrixId: _params.seasonGrandPrixId,
         )
         .switchMap(
-          (SeasonGrandPrix? seasonGrandPrix) =>
-              seasonGrandPrix != null
-                  ? _getGrandPrixListenedParamsBasedOnSeasonGrandPrix(
-                    seasonGrandPrix,
-                  )
-                  : Stream.value(null),
+          (SeasonGrandPrix? seasonGrandPrix) => seasonGrandPrix != null
+              ? _getGrandPrixListenedParamsBasedOnSeasonGrandPrix(
+                  seasonGrandPrix,
+                )
+              : Stream.value(null),
         );
   }
 
@@ -177,35 +176,32 @@ class SeasonGrandPrixBetPreviewCubit
     return _grandPrixBasicInfoRepository
         .getById(seasonGrandPrix.grandPrixId)
         .map(
-          (GrandPrixBasicInfo? grandPrixBasicInfo) =>
-              grandPrixBasicInfo != null
-                  ? (
-                    name: grandPrixBasicInfo.name,
-                    startDate: seasonGrandPrix.startDate,
-                  )
-                  : null,
+          (GrandPrixBasicInfo? grandPrixBasicInfo) => grandPrixBasicInfo != null
+              ? (
+                  name: grandPrixBasicInfo.name,
+                  startDate: seasonGrandPrix.startDate,
+                )
+              : null,
         );
   }
 }
 
-typedef _ListenedParams =
-    ({
-      String? playerUsername,
-      String? loggedUserId,
-      _GrandPrixListenedParams? gpListenedParams,
-      List<SingleDriverBet> qualiBets,
-      _RaceListenedParams raceListenedParams,
-      SeasonGrandPrixBetPoints? seasonGrandPrixBetPoints,
-    });
+typedef _ListenedParams = ({
+  String? playerUsername,
+  String? loggedUserId,
+  _GrandPrixListenedParams? gpListenedParams,
+  List<SingleDriverBet> qualiBets,
+  _RaceListenedParams raceListenedParams,
+  SeasonGrandPrixBetPoints? seasonGrandPrixBetPoints,
+});
 
-typedef _RaceListenedParams =
-    ({
-      List<SingleDriverBet> podiumBets,
-      SingleDriverBet p10Bet,
-      SingleDriverBet fastestLapBet,
-      MultipleDriversBet dnfDriversBet,
-      BooleanBet safetyCarBet,
-      BooleanBet redFlagBet,
-    });
+typedef _RaceListenedParams = ({
+  List<SingleDriverBet> podiumBets,
+  SingleDriverBet p10Bet,
+  SingleDriverBet fastestLapBet,
+  MultipleDriversBet dnfDriversBet,
+  BooleanBet safetyCarBet,
+  BooleanBet redFlagBet,
+});
 
 typedef _GrandPrixListenedParams = ({String name, DateTime startDate});

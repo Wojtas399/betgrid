@@ -31,11 +31,11 @@ class SeasonGrandPrixDto {
   }
 
   Map<String, dynamic> toFirestore() => {
-        SeasonGrandPrixFields.grandPrixId: grandPrixId,
-        SeasonGrandPrixFields.roundNumber: roundNumber,
-        SeasonGrandPrixFields.startDate: startDate.toIso8601String(),
-        SeasonGrandPrixFields.endDate: endDate.toIso8601String(),
-      };
+    SeasonGrandPrixFields.grandPrixId: grandPrixId,
+    SeasonGrandPrixFields.roundNumber: roundNumber,
+    SeasonGrandPrixFields.startDate: startDate.toIso8601String(),
+    SeasonGrandPrixFields.endDate: endDate.toIso8601String(),
+  };
 }
 
 class SeasonGrandPrixFields {

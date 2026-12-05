@@ -35,39 +35,40 @@ class SeasonDriversEditorCubit extends Cubit<SeasonDriversEditorState> {
   }
 
   void initializeDriversListener() {
-    _listener = Rx.combineLatest2(
-          _getDriversFromSeason(),
-          _driverPersonalDataRepository.getAll(),
-          (driversFromSeason, allDriversPersonalData) => (
-            driversFromSeason: driversFromSeason,
-            allDriversPersonalData: allDriversPersonalData,
-          ),
-        )
-        .switchMap((_ListenedData data) {
-          final areThereOtherDriversToAdd =
-              _areThereOtherDriversNotAddedToSeason(data);
+    _listener =
+        Rx.combineLatest2(
+              _getDriversFromSeason(),
+              _driverPersonalDataRepository.getAll(),
+              (driversFromSeason, allDriversPersonalData) => (
+                driversFromSeason: driversFromSeason,
+                allDriversPersonalData: allDriversPersonalData,
+              ),
+            )
+            .switchMap((_ListenedData data) {
+              final areThereOtherDriversToAdd =
+                  _areThereOtherDriversNotAddedToSeason(data);
 
-          return _getSeasonDriversDescriptions(data).map((
-            List<SeasonDriverDescription> descriptions,
-          ) {
-            final sortedDriversDescriptions = [...descriptions]
-              ..sortByTeamAndSurname();
+              return _getSeasonDriversDescriptions(data).map((
+                List<SeasonDriverDescription> descriptions,
+              ) {
+                final sortedDriversDescriptions = [...descriptions]
+                  ..sortByTeamAndSurname();
 
-            return (
-              descriptionsOfAllDriversFromSeason: sortedDriversDescriptions,
-              areThereOtherDriversToAdd: areThereOtherDriversToAdd,
-            );
-          });
-        })
-        .listen((data) {
-          emit(
-            state.copyWith(
-              status: SeasonDriversEditorStateStatus.completed,
-              driversInSeason: data.descriptionsOfAllDriversFromSeason,
-              areThereOtherDriversToAdd: data.areThereOtherDriversToAdd,
-            ),
-          );
-        });
+                return (
+                  descriptionsOfAllDriversFromSeason: sortedDriversDescriptions,
+                  areThereOtherDriversToAdd: areThereOtherDriversToAdd,
+                );
+              });
+            })
+            .listen((data) {
+              emit(
+                state.copyWith(
+                  status: SeasonDriversEditorStateStatus.completed,
+                  driversInSeason: data.descriptionsOfAllDriversFromSeason,
+                  areThereOtherDriversToAdd: data.areThereOtherDriversToAdd,
+                ),
+              );
+            });
   }
 
   void initializeSeason() {
@@ -157,27 +158,25 @@ class SeasonDriversEditorCubit extends Cubit<SeasonDriversEditorState> {
     return _seasonTeamRepository
         .getById(id: seasonDriver.teamId, season: state.selectedSeason!)
         .map(
-          (SeasonTeam? seasonTeam) =>
-              seasonTeam != null
-                  ? SeasonDriverDescription(
-                    seasonDriverId: seasonDriver.id,
-                    driverId: driverPersonalData.id,
-                    name: driverPersonalData.name,
-                    surname: driverPersonalData.surname,
-                    numberInSeason: seasonDriver.driverNumber,
-                    teamNameInSeason: seasonTeam.shortName,
-                  )
-                  : null,
+          (SeasonTeam? seasonTeam) => seasonTeam != null
+              ? SeasonDriverDescription(
+                  seasonDriverId: seasonDriver.id,
+                  driverId: driverPersonalData.id,
+                  name: driverPersonalData.name,
+                  surname: driverPersonalData.surname,
+                  numberInSeason: seasonDriver.driverNumber,
+                  teamNameInSeason: seasonTeam.shortName,
+                )
+              : null,
         )
         .whereType<SeasonDriverDescription>();
   }
 }
 
-typedef _ListenedData =
-    ({
-      List<SeasonDriver> driversFromSeason,
-      List<DriverPersonalData> allDriversPersonalData,
-    });
+typedef _ListenedData = ({
+  List<SeasonDriver> driversFromSeason,
+  List<DriverPersonalData> allDriversPersonalData,
+});
 
 extension _ListOfDriverDescriptionsExtension on List<SeasonDriverDescription> {
   void sortByTeamAndSurname() {

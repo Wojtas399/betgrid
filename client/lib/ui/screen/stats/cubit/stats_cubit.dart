@@ -50,9 +50,8 @@ class StatsCubit extends Cubit<StatsState> {
   }
 
   void initialize() {
-    _listener ??= _getListenedParams(
-      StatsType.grouped,
-    ).listen(_manageListenedParams);
+    _listener ??= _getListenedParams(StatsType.grouped)
+        .listen(_manageListenedParams);
   }
 
   void onStatsTypeChanged(StatsType type) {
@@ -143,14 +142,12 @@ class StatsCubit extends Cubit<StatsState> {
     final sortedDetailsOfDriversFromSeason = [
       ...params.detailsOfDriversFromSeason,
     ]..sortByTeamAndSurname();
-    final List<DriverDetails> drivers =
-        sortedDetailsOfDriversFromSeason
-            .where((DriverDetails driverDetails) => driverDetails.number > 0)
-            .toList();
-    final List<DriverDetails> reserveDrivers =
-        sortedDetailsOfDriversFromSeason
-            .where((DriverDetails driverDetails) => driverDetails.number == 0)
-            .toList();
+    final List<DriverDetails> drivers = sortedDetailsOfDriversFromSeason
+        .where((DriverDetails driverDetails) => driverDetails.number > 0)
+        .toList();
+    final List<DriverDetails> reserveDrivers = sortedDetailsOfDriversFromSeason
+        .where((DriverDetails driverDetails) => driverDetails.number == 0)
+        .toList();
 
     emit(
       state.copyWith(

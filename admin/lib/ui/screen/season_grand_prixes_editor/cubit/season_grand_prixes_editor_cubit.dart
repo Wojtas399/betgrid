@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:rxdart/rxdart.dart';
+
 import '../../../../data/repository/grand_prix_basic_info/grand_prix_basic_info_repository.dart';
 import '../../../../data/repository/season_grand_prix/season_grand_prix_repository.dart';
 import '../../../../model/grand_prix_basic_info.dart';
@@ -42,24 +43,22 @@ class SeasonGrandPrixesEditorCubit extends Cubit<SeasonGrandPrixesEditorState> {
 
   void initializeGrandPrixes() {
     assert(state.currentSeason != null && state.selectedSeason != null);
-    _listener = _getListenedParams(state.selectedSeason!).listen((
-      _ListenedParams? params,
-    ) {
-      final sortedGrandPrixesInSeason = [
-        ...?params?.descriptionsOfAllGrandPrixesFromSeason,
-      ];
-      sortedGrandPrixesInSeason.sortByRoundNumber();
-      emit(
-        state.copyWith(
-          status: SeasonGrandPrixesEditorStateStatus.completed,
-          grandPrixesInSeason: sortedGrandPrixesInSeason,
-          areThereOtherGrandPrixesToAdd:
-              params != null
+    _listener = _getListenedParams(state.selectedSeason!)
+        .listen((_ListenedParams? params) {
+          final sortedGrandPrixesInSeason = [
+            ...?params?.descriptionsOfAllGrandPrixesFromSeason,
+          ];
+          sortedGrandPrixesInSeason.sortByRoundNumber();
+          emit(
+            state.copyWith(
+              status: SeasonGrandPrixesEditorStateStatus.completed,
+              grandPrixesInSeason: sortedGrandPrixesInSeason,
+              areThereOtherGrandPrixesToAdd: params != null
                   ? _areThereOtherGrandPrixesNotAddedToSeason(params)
                   : false,
-        ),
-      );
-    });
+            ),
+          );
+        });
   }
 
   void onSeasonSelected(int season) {
@@ -80,10 +79,9 @@ class SeasonGrandPrixesEditorCubit extends Cubit<SeasonGrandPrixesEditorState> {
           status: SeasonGrandPrixesEditorStateStatus.completed,
           grandPrixesInSeason: sortedGrandPrixesInSeason,
           selectedSeason: season,
-          areThereOtherGrandPrixesToAdd:
-              params != null
-                  ? _areThereOtherGrandPrixesNotAddedToSeason(params)
-                  : false,
+          areThereOtherGrandPrixesToAdd: params != null
+              ? _areThereOtherGrandPrixesNotAddedToSeason(params)
+              : false,
         ),
       );
     });
@@ -111,25 +109,24 @@ class SeasonGrandPrixesEditorCubit extends Cubit<SeasonGrandPrixesEditorState> {
 
   Stream<_ListenedParams?> _getListenedParams(int season) {
     return _grandPrixBasicInfoRepository.getAll().switchMap(
-      (allGrandPrixesBasicInfo) =>
-          allGrandPrixesBasicInfo.isNotEmpty
-              ? Rx.combineLatest2(
-                Stream.value(allGrandPrixesBasicInfo),
-                _getDescriptionsOfGrandPrixesFromSeason(
-                  season,
-                  allGrandPrixesBasicInfo,
-                ),
-                (
-                  Iterable<GrandPrixBasicInfo> allGrandPrixesBasicInfo,
-                  List<SeasonGrandPrixDetails>
-                  descriptionsOfAllGrandPrixesFromSeason,
-                ) => (
-                  descriptionsOfAllGrandPrixesFromSeason:
-                      descriptionsOfAllGrandPrixesFromSeason,
-                  allGrandPrixesBasicInfo: allGrandPrixesBasicInfo,
-                ),
-              )
-              : Stream.value(null),
+      (allGrandPrixesBasicInfo) => allGrandPrixesBasicInfo.isNotEmpty
+          ? Rx.combineLatest2(
+              Stream.value(allGrandPrixesBasicInfo),
+              _getDescriptionsOfGrandPrixesFromSeason(
+                season,
+                allGrandPrixesBasicInfo,
+              ),
+              (
+                Iterable<GrandPrixBasicInfo> allGrandPrixesBasicInfo,
+                List<SeasonGrandPrixDetails>
+                descriptionsOfAllGrandPrixesFromSeason,
+              ) => (
+                descriptionsOfAllGrandPrixesFromSeason:
+                    descriptionsOfAllGrandPrixesFromSeason,
+                allGrandPrixesBasicInfo: allGrandPrixesBasicInfo,
+              ),
+            )
+          : Stream.value(null),
     );
   }
 
@@ -169,11 +166,10 @@ class SeasonGrandPrixesEditorCubit extends Cubit<SeasonGrandPrixesEditorState> {
   }
 }
 
-typedef _ListenedParams =
-    ({
-      List<SeasonGrandPrixDetails> descriptionsOfAllGrandPrixesFromSeason,
-      Iterable<GrandPrixBasicInfo> allGrandPrixesBasicInfo,
-    });
+typedef _ListenedParams = ({
+  List<SeasonGrandPrixDetails> descriptionsOfAllGrandPrixesFromSeason,
+  Iterable<GrandPrixBasicInfo> allGrandPrixesBasicInfo,
+});
 
 extension _ListOfGrandPrixDescriptionsX on List<SeasonGrandPrixDetails> {
   void sortByRoundNumber() {

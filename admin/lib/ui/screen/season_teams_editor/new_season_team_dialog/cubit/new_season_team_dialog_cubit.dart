@@ -89,5 +89,7 @@ class NewSeasonTeamDialogCubit extends Cubit<NewSeasonTeamDialogState> {
   }
 }
 
-typedef _ListenedParams =
-    ({List<SeasonTeam> teamsFromSeason, List<TeamBasicInfo> allTeamsBasicInfo});
+typedef _ListenedParams = ({
+  List<SeasonTeam> teamsFromSeason,
+  List<TeamBasicInfo> allTeamsBasicInfo,
+});

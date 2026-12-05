@@ -27,15 +27,15 @@ class GetDetailsForSeasonDriverUseCase {
       ),
       (DriverPersonalData? personalData, SeasonTeam? seasonTeam) =>
           personalData != null && seasonTeam != null
-              ? DriverDetails(
-                seasonDriverId: seasonDriver.id,
-                name: personalData.name,
-                surname: personalData.surname,
-                number: seasonDriver.driverNumber,
-                teamName: seasonTeam.shortName,
-                teamHexColor: seasonTeam.baseHexColor,
-              )
-              : null,
+          ? DriverDetails(
+              seasonDriverId: seasonDriver.id,
+              name: personalData.name,
+              surname: personalData.surname,
+              number: seasonDriver.driverNumber,
+              teamName: seasonTeam.shortName,
+              teamHexColor: seasonTeam.baseHexColor,
+            )
+          : null,
     );
   }
 }

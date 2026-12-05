@@ -43,8 +43,8 @@ class _CubitStatusListener extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       BlocListener<NewDriverDialogCubit, NewDriverDialogState>(
-        listenWhen:
-            (prevState, currState) => currState.status != prevState.status,
+        listenWhen: (prevState, currState) =>
+            currState.status != prevState.status,
         listener: (_, state) => _onStatusChanged(state.status, context),
         child: child,
       );

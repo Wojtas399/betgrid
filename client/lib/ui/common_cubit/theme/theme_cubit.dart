@@ -68,9 +68,8 @@ class ThemeCubit extends Cubit<ThemeState> {
   }
 
   Stream<User?> _getLoggedUser() => _authRepository.loggedUserId$.switchMap(
-    (String? loggedUserId) =>
-        loggedUserId != null
-            ? _userRepository.getById(loggedUserId)
-            : Stream.value(null),
+    (String? loggedUserId) => loggedUserId != null
+        ? _userRepository.getById(loggedUserId)
+        : Stream.value(null),
   );
 }

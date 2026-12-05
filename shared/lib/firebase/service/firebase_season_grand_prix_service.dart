@@ -5,8 +5,9 @@ class FirebaseSeasonGrandPrixService {
   final _firebaseCollectionsReferences = FirebaseCollectionsReferences();
 
   Future<Iterable<SeasonGrandPrixDto>> fetchAllFromSeason(int season) async {
-    final snapshot =
-        await _firebaseCollectionsReferences.seasonGrandPrixes(season).get();
+    final snapshot = await _firebaseCollectionsReferences
+        .seasonGrandPrixes(season)
+        .get();
     return snapshot.docs.map((doc) => doc.data());
   }
 
@@ -35,8 +36,9 @@ class FirebaseSeasonGrandPrixService {
       startDate: startDate,
       endDate: endDate,
     );
-    final docRef =
-        await _firebaseCollectionsReferences.seasonGrandPrixes(season).add(dto);
+    final docRef = await _firebaseCollectionsReferences
+        .seasonGrandPrixes(season)
+        .add(dto);
     final snapshot = await docRef.get();
     return snapshot.data();
   }

@@ -37,52 +37,49 @@ class RaceBetPointsDto {
 
   factory RaceBetPointsDto.fromFirestore({
     required Map<String, dynamic> json,
-  }) =>
-      RaceBetPointsDto(
-        total: (json[RaceBetPointsFields.total] as num).toDouble(),
-        p1: (json[RaceBetPointsFields.p1] as num).toDouble(),
-        p2: (json[RaceBetPointsFields.p2] as num).toDouble(),
-        p3: (json[RaceBetPointsFields.p3] as num).toDouble(),
-        p10: (json[RaceBetPointsFields.p10] as num).toDouble(),
-        fastestLap: (json[RaceBetPointsFields.fastestLap] as num).toDouble(),
-        podiumAndP10:
-            (json[RaceBetPointsFields.podiumAndP10] as num).toDouble(),
-        podiumAndP10Multiplier:
-            json[RaceBetPointsFields.podiumAndP10Multiplier] != null
-                ? (json[RaceBetPointsFields.podiumAndP10Multiplier] as num)
-                    .toDouble()
-                : null,
-        totalDnf: (json[RaceBetPointsFields.totalDnf] as num).toDouble(),
-        dnfDriver1: (json[RaceBetPointsFields.dnfDriver1] as num).toDouble(),
-        dnfDriver2: (json[RaceBetPointsFields.dnfDriver2] as num).toDouble(),
-        dnfDriver3: (json[RaceBetPointsFields.dnfDriver3] as num).toDouble(),
-        dnfMultiplier: json[RaceBetPointsFields.dnfMultiplier] != null
-            ? (json[RaceBetPointsFields.dnfMultiplier] as num).toDouble()
-            : null,
-        safetyCar: (json[RaceBetPointsFields.safetyCar] as num).toDouble(),
-        redFlag: (json[RaceBetPointsFields.redFlag] as num).toDouble(),
-        safetyCarAndRedFlag:
-            (json[RaceBetPointsFields.safetyCarAndRedFlag] as num).toDouble(),
-      );
+  }) => RaceBetPointsDto(
+    total: (json[RaceBetPointsFields.total] as num).toDouble(),
+    p1: (json[RaceBetPointsFields.p1] as num).toDouble(),
+    p2: (json[RaceBetPointsFields.p2] as num).toDouble(),
+    p3: (json[RaceBetPointsFields.p3] as num).toDouble(),
+    p10: (json[RaceBetPointsFields.p10] as num).toDouble(),
+    fastestLap: (json[RaceBetPointsFields.fastestLap] as num).toDouble(),
+    podiumAndP10: (json[RaceBetPointsFields.podiumAndP10] as num).toDouble(),
+    podiumAndP10Multiplier:
+        json[RaceBetPointsFields.podiumAndP10Multiplier] != null
+        ? (json[RaceBetPointsFields.podiumAndP10Multiplier] as num).toDouble()
+        : null,
+    totalDnf: (json[RaceBetPointsFields.totalDnf] as num).toDouble(),
+    dnfDriver1: (json[RaceBetPointsFields.dnfDriver1] as num).toDouble(),
+    dnfDriver2: (json[RaceBetPointsFields.dnfDriver2] as num).toDouble(),
+    dnfDriver3: (json[RaceBetPointsFields.dnfDriver3] as num).toDouble(),
+    dnfMultiplier: json[RaceBetPointsFields.dnfMultiplier] != null
+        ? (json[RaceBetPointsFields.dnfMultiplier] as num).toDouble()
+        : null,
+    safetyCar: (json[RaceBetPointsFields.safetyCar] as num).toDouble(),
+    redFlag: (json[RaceBetPointsFields.redFlag] as num).toDouble(),
+    safetyCarAndRedFlag: (json[RaceBetPointsFields.safetyCarAndRedFlag] as num)
+        .toDouble(),
+  );
 
   Map<String, dynamic> toFirestore() => {
-        RaceBetPointsFields.total: total,
-        RaceBetPointsFields.p1: p1,
-        RaceBetPointsFields.p2: p2,
-        RaceBetPointsFields.p3: p3,
-        RaceBetPointsFields.p10: p10,
-        RaceBetPointsFields.fastestLap: fastestLap,
-        RaceBetPointsFields.podiumAndP10: podiumAndP10,
-        RaceBetPointsFields.podiumAndP10Multiplier: podiumAndP10Multiplier,
-        RaceBetPointsFields.totalDnf: totalDnf,
-        RaceBetPointsFields.dnfDriver1: dnfDriver1,
-        RaceBetPointsFields.dnfDriver2: dnfDriver2,
-        RaceBetPointsFields.dnfDriver3: dnfDriver3,
-        RaceBetPointsFields.dnfMultiplier: dnfMultiplier,
-        RaceBetPointsFields.safetyCar: safetyCar,
-        RaceBetPointsFields.redFlag: redFlag,
-        RaceBetPointsFields.safetyCarAndRedFlag: safetyCarAndRedFlag,
-      };
+    RaceBetPointsFields.total: total,
+    RaceBetPointsFields.p1: p1,
+    RaceBetPointsFields.p2: p2,
+    RaceBetPointsFields.p3: p3,
+    RaceBetPointsFields.p10: p10,
+    RaceBetPointsFields.fastestLap: fastestLap,
+    RaceBetPointsFields.podiumAndP10: podiumAndP10,
+    RaceBetPointsFields.podiumAndP10Multiplier: podiumAndP10Multiplier,
+    RaceBetPointsFields.totalDnf: totalDnf,
+    RaceBetPointsFields.dnfDriver1: dnfDriver1,
+    RaceBetPointsFields.dnfDriver2: dnfDriver2,
+    RaceBetPointsFields.dnfDriver3: dnfDriver3,
+    RaceBetPointsFields.dnfMultiplier: dnfMultiplier,
+    RaceBetPointsFields.safetyCar: safetyCar,
+    RaceBetPointsFields.redFlag: redFlag,
+    RaceBetPointsFields.safetyCarAndRedFlag: safetyCarAndRedFlag,
+  };
 }
 
 class RaceBetPointsFields {

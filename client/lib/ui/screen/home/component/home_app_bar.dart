@@ -60,12 +60,11 @@ class _Points extends StatelessWidget {
         Icon(Icons.star_outline_rounded, color: context.colorScheme.primary),
         BlocSelector<HomeCubit, HomeState, double?>(
           selector: (state) => state.loaded.totalPoints,
-          builder:
-              (context, totalPoints) => TitleLarge(
-                (totalPoints ?? 0).toStringAsFixed(1),
-                color: context.colorScheme.primary,
-                fontWeight: FontWeight.bold,
-              ),
+          builder: (context, totalPoints) => TitleLarge(
+            (totalPoints ?? 0).toStringAsFixed(1),
+            color: context.colorScheme.primary,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ],
     );
@@ -92,16 +91,15 @@ class _Avatar extends StatelessWidget {
       onPressed: () => _onAvatarPressed(context),
       icon: CircleAvatar(
         backgroundImage: avatarUrl != null ? NetworkImage(avatarUrl) : null,
-        child:
-            username == null && avatarUrl == null
-                ? const SizedBox(
-                  height: 16,
-                  width: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2.0),
-                )
-                : avatarUrl == null
-                ? Text('${username?[0].toUpperCase()}')
-                : null,
+        child: username == null && avatarUrl == null
+            ? const SizedBox(
+                height: 16,
+                width: 16,
+                child: CircularProgressIndicator(strokeWidth: 2.0),
+              )
+            : avatarUrl == null
+            ? Text('${username?[0].toUpperCase()}')
+            : null,
       ),
     );
   }

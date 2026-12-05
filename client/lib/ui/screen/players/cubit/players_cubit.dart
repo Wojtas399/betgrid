@@ -62,11 +62,11 @@ class PlayersCubit extends Cubit<PlayersState> {
         .switchMap(
           (Iterable<Stream<PlayerWithPoints>>? streams) =>
               streams?.isNotEmpty == true
-                  ? Rx.combineLatest(
-                    streams!,
-                    (List<PlayerWithPoints> values) => values,
-                  )
-                  : Stream.value(null),
+              ? Rx.combineLatest(
+                  streams!,
+                  (List<PlayerWithPoints> values) => values,
+                )
+              : Stream.value(null),
         );
   }
 

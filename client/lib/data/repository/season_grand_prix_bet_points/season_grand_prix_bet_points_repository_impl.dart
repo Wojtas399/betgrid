@@ -33,46 +33,45 @@ class SeasonGrandPrixBetPointsRepositoryImpl
   }) async* {
     bool didRelease = false;
     await _getGrandPrixesBetPointsForPlayersAndGrandPrixesMutex.acquire();
-    final stream$ =
-        repositoryState$.asyncMap((
-          List<SeasonGrandPrixBetPoints> existingBetPointsForGps,
-        ) async {
-          final List<SeasonGrandPrixBetPoints> betPointsForGps = [];
-          final List<_GrandPrixBetPointsFetchData>
-          dataOfMissingBetPointsForGps = [];
-          for (final playerId in idsOfPlayers) {
-            for (final gpId in idsOfSeasonGrandPrixes) {
-              final SeasonGrandPrixBetPoints? existingGpBetPoints =
-                  existingBetPointsForGps.firstWhereOrNull(
-                    (SeasonGrandPrixBetPoints gpBetPoints) =>
-                        gpBetPoints.season == season &&
-                        gpBetPoints.seasonGrandPrixId == gpId &&
-                        gpBetPoints.playerId == playerId,
-                  );
-              if (existingGpBetPoints != null) {
-                betPointsForGps.add(existingGpBetPoints);
-              } else {
-                dataOfMissingBetPointsForGps.add((
-                  playerId: playerId,
-                  season: season,
-                  seasonGrandPrixId: gpId,
-                ));
-              }
-            }
+    final stream$ = repositoryState$.asyncMap((
+      List<SeasonGrandPrixBetPoints> existingBetPointsForGps,
+    ) async {
+      final List<SeasonGrandPrixBetPoints> betPointsForGps = [];
+      final List<_GrandPrixBetPointsFetchData> dataOfMissingBetPointsForGps =
+          [];
+      for (final playerId in idsOfPlayers) {
+        for (final gpId in idsOfSeasonGrandPrixes) {
+          final SeasonGrandPrixBetPoints? existingGpBetPoints =
+              existingBetPointsForGps.firstWhereOrNull(
+                (SeasonGrandPrixBetPoints gpBetPoints) =>
+                    gpBetPoints.season == season &&
+                    gpBetPoints.seasonGrandPrixId == gpId &&
+                    gpBetPoints.playerId == playerId,
+              );
+          if (existingGpBetPoints != null) {
+            betPointsForGps.add(existingGpBetPoints);
+          } else {
+            dataOfMissingBetPointsForGps.add((
+              playerId: playerId,
+              season: season,
+              seasonGrandPrixId: gpId,
+            ));
           }
-          if (dataOfMissingBetPointsForGps.isNotEmpty) {
-            final missingGpBetPoints = await _fetchManyGrandPrixBetPoints(
-              dataOfMissingBetPointsForGps,
-            );
-            betPointsForGps.addAll(missingGpBetPoints);
-          }
-          if (_getGrandPrixesBetPointsForPlayersAndGrandPrixesMutex.isLocked &&
-              !didRelease) {
-            _getGrandPrixesBetPointsForPlayersAndGrandPrixesMutex.release();
-            didRelease = true;
-          }
-          return betPointsForGps;
-        }).distinctList();
+        }
+      }
+      if (dataOfMissingBetPointsForGps.isNotEmpty) {
+        final missingGpBetPoints = await _fetchManyGrandPrixBetPoints(
+          dataOfMissingBetPointsForGps,
+        );
+        betPointsForGps.addAll(missingGpBetPoints);
+      }
+      if (_getGrandPrixesBetPointsForPlayersAndGrandPrixesMutex.isLocked &&
+          !didRelease) {
+        _getGrandPrixesBetPointsForPlayersAndGrandPrixesMutex.release();
+        didRelease = true;
+      }
+      return betPointsForGps;
+    }).distinctList();
     await for (final data in stream$) {
       yield data;
     }
@@ -144,5 +143,8 @@ class SeasonGrandPrixBetPointsRepositoryImpl
   }
 }
 
-typedef _GrandPrixBetPointsFetchData =
-    ({String playerId, int season, String seasonGrandPrixId});
+typedef _GrandPrixBetPointsFetchData = ({
+  String playerId,
+  int season,
+  String seasonGrandPrixId,
+});

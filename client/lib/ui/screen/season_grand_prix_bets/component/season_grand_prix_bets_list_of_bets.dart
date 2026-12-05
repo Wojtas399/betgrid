@@ -16,8 +16,8 @@ class SeasonGrandPrixBetsListOfBets extends StatelessWidget {
   const SeasonGrandPrixBetsListOfBets({super.key});
 
   void _onGrandPrixPressed(String seasonGrandPrixId, BuildContext context) {
-    final SeasonGrandPrixBetsCubit cubit =
-        context.read<SeasonGrandPrixBetsCubit>();
+    final SeasonGrandPrixBetsCubit cubit = context
+        .read<SeasonGrandPrixBetsCubit>();
     final int? season = cubit.state.season;
     if (season != null) {
       context.navigateTo(
@@ -40,24 +40,23 @@ class SeasonGrandPrixBetsListOfBets extends StatelessWidget {
     return seasonGrandPrixItems == null
         ? const Center(child: CircularProgressIndicator())
         : ListView.builder(
-          padding: const EdgeInsets.all(8),
-          itemCount: seasonGrandPrixItems.length,
-          itemBuilder: (_, int itemIndex) {
-            final seasonGpParams = seasonGrandPrixItems[itemIndex];
+            padding: const EdgeInsets.all(8),
+            itemCount: seasonGrandPrixItems.length,
+            itemBuilder: (_, int itemIndex) {
+              final seasonGpParams = seasonGrandPrixItems[itemIndex];
 
-            return ScrollAnimatedItem(
-              child: _Item(
-                gpParams: seasonGpParams,
-                doesOngoingGpExist: doesOngoingGpExist,
-                onPressed:
-                    () => _onGrandPrixPressed(
-                      seasonGpParams.seasonGrandPrixId,
-                      context,
-                    ),
-              ),
-            );
-          },
-        );
+              return ScrollAnimatedItem(
+                child: _Item(
+                  gpParams: seasonGpParams,
+                  doesOngoingGpExist: doesOngoingGpExist,
+                  onPressed: () => _onGrandPrixPressed(
+                    seasonGpParams.seasonGrandPrixId,
+                    context,
+                  ),
+                ),
+              );
+            },
+          );
   }
 }
 
@@ -87,20 +86,18 @@ class _Item extends StatelessWidget {
         Container(
           width: double.infinity,
           padding: isMarked ? const EdgeInsets.all(8) : null,
-          margin:
-              isMarked
-                  ? const EdgeInsets.only(top: 8, left: 4, right: 4, bottom: 8)
-                  : null,
-          decoration:
-              isMarked
-                  ? BoxDecoration(
-                    border: Border.all(
-                      color: context.colorScheme.primary,
-                      width: 2,
-                    ),
-                    borderRadius: BorderRadius.circular(12),
-                  )
-                  : null,
+          margin: isMarked
+              ? const EdgeInsets.only(top: 8, left: 4, right: 4, bottom: 8)
+              : null,
+          decoration: isMarked
+              ? BoxDecoration(
+                  border: Border.all(
+                    color: context.colorScheme.primary,
+                    width: 2,
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                )
+              : null,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

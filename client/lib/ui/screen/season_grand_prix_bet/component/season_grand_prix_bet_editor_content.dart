@@ -16,8 +16,9 @@ class SeasonGrandPrixBetEditorContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final SeasonGrandPrixBetState state =
-        context.read<SeasonGrandPrixBetCubit>().state;
+    final SeasonGrandPrixBetState state = context
+        .read<SeasonGrandPrixBetCubit>()
+        .state;
 
     int? season;
     String? seasonGrandPrixId;
@@ -28,18 +29,17 @@ class SeasonGrandPrixBetEditorContent extends StatelessWidget {
 
     return season != null && seasonGrandPrixId != null
         ? BlocProvider(
-          create:
-              (_) => getIt<SeasonGrandPrixBetEditorCubit>(
-                param1: season,
-                param2: seasonGrandPrixId,
-              )..initialize(),
-          child: const _EditorCubitStatusListener(
-            child: Scaffold(
-              appBar: SeasonGrandPrixBetEditorAppBar(),
-              body: SafeArea(child: SeasonGrandPrixBetEditorBody()),
+            create: (_) => getIt<SeasonGrandPrixBetEditorCubit>(
+              param1: season,
+              param2: seasonGrandPrixId,
+            )..initialize(),
+            child: const _EditorCubitStatusListener(
+              child: Scaffold(
+                appBar: SeasonGrandPrixBetEditorAppBar(),
+                body: SafeArea(child: SeasonGrandPrixBetEditorBody()),
+              ),
             ),
-          ),
-        )
+          )
         : const Placeholder();
   }
 }
@@ -75,8 +75,8 @@ class _EditorCubitStatusListener extends StatelessWidget {
       SeasonGrandPrixBetEditorCubit,
       SeasonGrandPrixBetEditorState
     >(
-      listenWhen:
-          (prevState, currState) => prevState.status != currState.status,
+      listenWhen: (prevState, currState) =>
+          prevState.status != currState.status,
       listener: _onStatusChanged,
       child: child,
     );

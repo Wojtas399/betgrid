@@ -26,7 +26,10 @@ class StatsCard extends StatelessWidget {
       children: [
         Row(
           spacing: 16,
-          children: [_Icon(icon), Flexible(child: TitleMedium(title))],
+          children: [
+            _Icon(icon),
+            Flexible(child: TitleMedium(title)),
+          ],
         ),
         child,
       ],

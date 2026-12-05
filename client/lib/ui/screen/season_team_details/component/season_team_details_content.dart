@@ -25,8 +25,8 @@ class _Title extends StatelessWidget {
     final String? teamShortName = context.select(
       (SeasonTeamDetailsCubit cubit) =>
           cubit.state is SeasonTeamDetailsStateLoaded
-              ? cubit.state.loaded.team.shortName
-              : null,
+          ? cubit.state.loaded.team.shortName
+          : null,
     );
 
     return Text(teamShortName ?? '');

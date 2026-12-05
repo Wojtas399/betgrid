@@ -49,12 +49,11 @@ class _ProgressIndicator extends StatelessWidget {
 
     return state is SplashStateLoading
         ? TweenAnimationBuilder<double>(
-          tween: Tween<double>(begin: 0, end: state.progress),
-          duration: const Duration(milliseconds: 300),
-          builder:
-              (_, double value, _) =>
-                  CircularProgressIndicator(color: Colors.red, value: value),
-        )
+            tween: Tween<double>(begin: 0, end: state.progress),
+            duration: const Duration(milliseconds: 300),
+            builder: (_, double value, _) =>
+                CircularProgressIndicator(color: Colors.red, value: value),
+          )
         : const SizedBox();
   }
 }

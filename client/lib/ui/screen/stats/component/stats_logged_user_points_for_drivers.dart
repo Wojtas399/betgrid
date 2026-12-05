@@ -20,12 +20,12 @@ class StatsLoggedUserPointsForDrivers extends StatelessWidget {
 
     return pointsForDrivers != null
         ? Column(
-          spacing: 16.0,
-          children: [
-            for (final pointsForDriver in pointsForDrivers)
-              _DriverInfo(pointsForDriver: pointsForDriver),
-          ],
-        )
+            spacing: 16.0,
+            children: [
+              for (final pointsForDriver in pointsForDrivers)
+                _DriverInfo(pointsForDriver: pointsForDriver),
+            ],
+          )
         : const SizedBox(height: 300, child: StatsNoDataInfo());
   }
 }

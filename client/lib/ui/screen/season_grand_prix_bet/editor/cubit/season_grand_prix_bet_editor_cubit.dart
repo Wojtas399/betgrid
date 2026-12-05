@@ -206,10 +206,9 @@ class SeasonGrandPrixBetEditorCubit
         ...detailsOfAllDriversFromSeason,
       ]..sortByTeamAndSurname();
 
-      final List<DriverDetails> drivers =
-          sortedDetailsOfAllDriversFromSeason
-              .where((DriverDetails driverDetails) => driverDetails.number > 0)
-              .toList();
+      final List<DriverDetails> drivers = sortedDetailsOfAllDriversFromSeason
+          .where((DriverDetails driverDetails) => driverDetails.number > 0)
+          .toList();
       final List<DriverDetails> reserveDrivers =
           sortedDetailsOfAllDriversFromSeason
               .where((DriverDetails driverDetails) => driverDetails.number == 0)
@@ -243,15 +242,14 @@ class SeasonGrandPrixBetEditorCubit
       emit(newState);
       return;
     }
-    final List<DriverDetails> dnfDrivers =
-        seasonGrandPrixBet.dnfSeasonDriverIds
-            .whereType<String>()
-            .map(
-              (String driverId) => detailsOfAllDriversFromSeason.firstWhere(
-                (DriverDetails driver) => driver.seasonDriverId == driverId,
-              ),
-            )
-            .toList();
+    final List<DriverDetails> dnfDrivers = seasonGrandPrixBet.dnfSeasonDriverIds
+        .whereType<String>()
+        .map(
+          (String driverId) => detailsOfAllDriversFromSeason.firstWhere(
+            (DriverDetails driver) => driver.seasonDriverId == driverId,
+          ),
+        )
+        .toList();
     emit(
       newState.copyWith(
         originalSeasonGrandPrixBet: seasonGrandPrixBet,
@@ -282,10 +280,9 @@ class SeasonGrandPrixBetEditorCubit
       p3SeasonDriverId: state.raceForm.p3SeasonDriverId,
       p10SeasonDriverId: state.raceForm.p10SeasonDriverId,
       fastestLapSeasonDriverId: state.raceForm.fastestLapSeasonDriverId,
-      dnfSeasonDriverIds:
-          state.raceForm.dnfDrivers
-              .map((DriverDetails driver) => driver.seasonDriverId)
-              .toList(),
+      dnfSeasonDriverIds: state.raceForm.dnfDrivers
+          .map((DriverDetails driver) => driver.seasonDriverId)
+          .toList(),
       willBeSafetyCar: state.raceForm.willBeSafetyCar,
       willBeRedFlag: state.raceForm.willBeRedFlag,
     );
@@ -302,18 +299,16 @@ class SeasonGrandPrixBetEditorCubit
       p3SeasonDriverId: state.raceForm.p3SeasonDriverId,
       p10SeasonDriverId: state.raceForm.p10SeasonDriverId,
       fastestLapSeasonDriverId: state.raceForm.fastestLapSeasonDriverId,
-      dnfSeasonDriverIds:
-          state.raceForm.dnfDrivers
-              .map((DriverDetails driver) => driver.seasonDriverId)
-              .toList(),
+      dnfSeasonDriverIds: state.raceForm.dnfDrivers
+          .map((DriverDetails driver) => driver.seasonDriverId)
+          .toList(),
       willBeSafetyCar: state.raceForm.willBeSafetyCar,
       willBeRedFlag: state.raceForm.willBeRedFlag,
     );
   }
 }
 
-typedef _ListenedParams =
-    ({
-      List<DriverDetails> detailsOfAllDriversFromSeason,
-      SeasonGrandPrixBet? seasonGrandPrixBet,
-    });
+typedef _ListenedParams = ({
+  List<DriverDetails> detailsOfAllDriversFromSeason,
+  SeasonGrandPrixBet? seasonGrandPrixBet,
+});

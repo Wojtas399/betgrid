@@ -209,10 +209,9 @@ class SeasonGrandPrixBetPreviewRaceBetsService {
     return _getSeasonGrandPrixBet()
         .map((seasonGrandPrixBet) => seasonGrandPrixBet?.dnfSeasonDriverIds)
         .switchMap(
-          (dnfSeasonDriverIds) =>
-              dnfSeasonDriverIds != null
-                  ? _getDetailsForEachSeasonDriver(dnfSeasonDriverIds)
-                  : Stream.value(null),
+          (dnfSeasonDriverIds) => dnfSeasonDriverIds != null
+              ? _getDetailsForEachSeasonDriver(dnfSeasonDriverIds)
+              : Stream.value(null),
         );
   }
 
@@ -220,10 +219,9 @@ class SeasonGrandPrixBetPreviewRaceBetsService {
     return _getResults()
         .map((raceResults) => raceResults?.dnfSeasonDriverIds)
         .switchMap(
-          (dnfSeasonDriverIds) =>
-              dnfSeasonDriverIds != null
-                  ? _getDetailsForEachSeasonDriver(dnfSeasonDriverIds)
-                  : Stream.value(null),
+          (dnfSeasonDriverIds) => dnfSeasonDriverIds != null
+              ? _getDetailsForEachSeasonDriver(dnfSeasonDriverIds)
+              : Stream.value(null),
         );
   }
 
@@ -259,22 +257,21 @@ class SeasonGrandPrixBetPreviewRaceBetsService {
   ) {
     return seasonDriverIds.isNotEmpty
         ? Rx.combineLatest(
-          seasonDriverIds.map(_getDetailsForSeasonDriver),
-          (driverDetailsStreams) => driverDetailsStreams,
-        )
+            seasonDriverIds.map(_getDetailsForSeasonDriver),
+            (driverDetailsStreams) => driverDetailsStreams,
+          )
         : Stream.value([]);
   }
 
   Stream<DriverDetails?> _getDetailsForSeasonDriver(String? seasonDriverId) {
     return seasonDriverId != null
         ? _seasonDriverRepository
-            .getById(season: _params.season, seasonDriverId: seasonDriverId)
-            .switchMap(
-              (seasonDriver) =>
-                  seasonDriver != null
-                      ? _getDetailsForSeasonDriverUseCase(seasonDriver)
-                      : Stream.value(null),
-            )
+              .getById(season: _params.season, seasonDriverId: seasonDriverId)
+              .switchMap(
+                (seasonDriver) => seasonDriver != null
+                    ? _getDetailsForSeasonDriverUseCase(seasonDriver)
+                    : Stream.value(null),
+              )
         : Stream.value(null);
   }
 }

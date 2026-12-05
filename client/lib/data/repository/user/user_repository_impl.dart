@@ -94,12 +94,12 @@ class UserRepositoryImpl extends Repository<User> implements UserRepository {
     final UserDto? updatedUserDto = await _fireUserService.update(
       userId: userId,
       username: username,
-      themeMode:
-          themeMode != null ? _themeModeMapper.mapToDto(themeMode) : null,
-      themePrimaryColor:
-          themePrimaryColor != null
-              ? _themePrimaryColorMapper.mapToDto(themePrimaryColor)
-              : null,
+      themeMode: themeMode != null
+          ? _themeModeMapper.mapToDto(themeMode)
+          : null,
+      themePrimaryColor: themePrimaryColor != null
+          ? _themePrimaryColorMapper.mapToDto(themePrimaryColor)
+          : null,
     );
     if (updatedUserDto == null) {
       throw const UserRepositoryExceptionUserNotFound();

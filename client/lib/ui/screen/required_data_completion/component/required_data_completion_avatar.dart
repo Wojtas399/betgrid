@@ -39,16 +39,16 @@ class _Avatar extends StatelessWidget {
         width: 250,
         height: 250,
         child: CircleAvatar(
-          backgroundImage:
-              avatarImgPath != null ? FileImage(File(avatarImgPath)) : null,
-          child:
-              avatarImgPath == null
-                  ? Icon(
-                    Icons.person,
-                    size: 128,
-                    color: context.colorScheme.onSecondaryContainer,
-                  )
-                  : null,
+          backgroundImage: avatarImgPath != null
+              ? FileImage(File(avatarImgPath))
+              : null,
+          child: avatarImgPath == null
+              ? Icon(
+                  Icons.person,
+                  size: 128,
+                  color: context.colorScheme.onSecondaryContainer,
+                )
+              : null,
         ),
       ),
     );

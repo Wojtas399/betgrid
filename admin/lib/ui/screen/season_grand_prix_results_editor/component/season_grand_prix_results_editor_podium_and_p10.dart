@@ -32,10 +32,9 @@ class _P1 extends StatelessWidget {
       label: 'P1',
       labelColor: context.customColors?.p1,
       selectedDriverId: p1SeasonDriverId,
-      onDriverSelected:
-          context
-              .read<SeasonGrandPrixResultsEditorCubit>()
-              .onRaceP1DriverChanged,
+      onDriverSelected: context
+          .read<SeasonGrandPrixResultsEditorCubit>()
+          .onRaceP1DriverChanged,
     );
   }
 }
@@ -56,10 +55,9 @@ class _P2 extends StatelessWidget {
       label: 'P2',
       labelColor: context.customColors?.p2,
       selectedDriverId: p2SeasonDriverId,
-      onDriverSelected:
-          context
-              .read<SeasonGrandPrixResultsEditorCubit>()
-              .onRaceP2DriverChanged,
+      onDriverSelected: context
+          .read<SeasonGrandPrixResultsEditorCubit>()
+          .onRaceP2DriverChanged,
     );
   }
 }
@@ -80,10 +78,9 @@ class _P3 extends StatelessWidget {
       label: 'P3',
       labelColor: context.customColors?.p3,
       selectedDriverId: p3SeasonDriverId,
-      onDriverSelected:
-          context
-              .read<SeasonGrandPrixResultsEditorCubit>()
-              .onRaceP3DriverChanged,
+      onDriverSelected: context
+          .read<SeasonGrandPrixResultsEditorCubit>()
+          .onRaceP3DriverChanged,
     );
   }
 }
@@ -103,10 +100,9 @@ class _P10 extends StatelessWidget {
     return SeasonGrandPrixResultsEditorDriverField(
       label: 'P10',
       selectedDriverId: p10SeasonDriverId,
-      onDriverSelected:
-          context
-              .read<SeasonGrandPrixResultsEditorCubit>()
-              .onRaceP10DriverChanged,
+      onDriverSelected: context
+          .read<SeasonGrandPrixResultsEditorCubit>()
+          .onRaceP10DriverChanged,
     );
   }
 }

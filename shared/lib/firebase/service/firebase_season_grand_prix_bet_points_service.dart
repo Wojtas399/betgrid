@@ -10,10 +10,7 @@ class FirebaseSeasonGrandPrixBetPointsService {
     required String seasonGrandPrixId,
   }) async {
     final snapshot = await _firebaseCollectionsReferences
-        .seasonGrandPrixesBetPoints(
-          userId: userId,
-          season: season,
-        )
+        .seasonGrandPrixesBetPoints(userId: userId, season: season)
         .where(
           SeasonGrandPrixBetPointsFields.seasonGrandPrixId,
           isEqualTo: seasonGrandPrixId,

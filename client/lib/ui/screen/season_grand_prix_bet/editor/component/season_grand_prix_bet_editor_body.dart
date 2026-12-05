@@ -24,31 +24,31 @@ class SeasonGrandPrixBetEditorBody extends StatelessWidget {
     return cubitStatus.isInitial
         ? const Center(child: CircularProgressIndicator())
         : SingleChildScrollView(
-          child: Padding8(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const GapVertical16(),
-                const SeasonGrandPrixBetEditorGpBetInfo(),
-                const GapVertical24(),
-                _Section(
-                  title: context.str.qualifications,
-                  subtitle:
-                      context
-                          .str
-                          .seasonGrandPrixBetEditorQualificationDescription,
-                  body: const SeasonGrandPrixBetEditorQuali(),
-                ),
-                const GapVertical24(),
-                _Section(
-                  title: context.str.race,
-                  subtitle: context.str.seasonGrandPrixBetEditorRaceDescription,
-                  body: const SeasonGrandPrixBetEditorRace(),
-                ),
-              ],
+            child: Padding8(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const GapVertical16(),
+                  const SeasonGrandPrixBetEditorGpBetInfo(),
+                  const GapVertical24(),
+                  _Section(
+                    title: context.str.qualifications,
+                    subtitle: context
+                        .str
+                        .seasonGrandPrixBetEditorQualificationDescription,
+                    body: const SeasonGrandPrixBetEditorQuali(),
+                  ),
+                  const GapVertical24(),
+                  _Section(
+                    title: context.str.race,
+                    subtitle:
+                        context.str.seasonGrandPrixBetEditorRaceDescription,
+                    body: const SeasonGrandPrixBetEditorRace(),
+                  ),
+                ],
+              ),
             ),
-          ),
-        );
+          );
   }
 }
 

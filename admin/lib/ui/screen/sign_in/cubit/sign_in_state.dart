@@ -2,7 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'sign_in_state.freezed.dart';
 
-enum SignInStateStatus { loading, completed, userIsAlreadySignedIn }
+enum SignInStateStatus { loading, failure, completed, userIsAlreadySignedIn }
 
 @freezed
 abstract class SignInState with _$SignInState {

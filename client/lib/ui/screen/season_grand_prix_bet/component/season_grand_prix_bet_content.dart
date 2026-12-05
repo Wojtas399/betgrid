@@ -11,15 +11,16 @@ class SeasonGrandPrixBetContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final SeasonGrandPrixBetState state =
-        context.watch<SeasonGrandPrixBetCubit>().state;
+    final SeasonGrandPrixBetState state = context
+        .watch<SeasonGrandPrixBetCubit>()
+        .state;
 
     return state.map(
       initial: (_) => const _LoadingContent(),
       editor: (_) => const SeasonGrandPrixBetEditorContent(),
       preview: (_) => const SeasonGrandPrixBetPreviewContent(),
-      seasonGrandPrixNotFound:
-          (_) => const Center(child: Text('Season Grand Prix Not Found')),
+      seasonGrandPrixNotFound: (_) =>
+          const Center(child: Text('Season Grand Prix Not Found')),
     );
   }
 }

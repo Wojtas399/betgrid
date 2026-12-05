@@ -23,11 +23,10 @@ class SeasonGrandPrixResultsEditorScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create:
-          (_) => getIt<SeasonGrandPrixResultsEditorCubit>(
-            param1: season,
-            param2: seasonGrandPrixId,
-          )..initialize(),
+      create: (_) => getIt<SeasonGrandPrixResultsEditorCubit>(
+        param1: season,
+        param2: seasonGrandPrixId,
+      )..initialize(),
       child: const _ActionStatusListener(
         child: SeasonGrandPrixResultsEditorContent(),
       ),
@@ -68,11 +67,10 @@ class _ActionStatusListener extends StatelessWidget {
       SeasonGrandPrixResultsEditorCubit,
       SeasonGrandPrixResultsEditorState
     >(
-      listenWhen:
-          (prevState, currState) =>
-              prevState is SeasonGrandPrixResultsEditorStateLoaded &&
-              currState is SeasonGrandPrixResultsEditorStateLoaded &&
-              prevState.actionStatus != currState.actionStatus,
+      listenWhen: (prevState, currState) =>
+          prevState is SeasonGrandPrixResultsEditorStateLoaded &&
+          currState is SeasonGrandPrixResultsEditorStateLoaded &&
+          prevState.actionStatus != currState.actionStatus,
       listener:
           (BuildContext context, SeasonGrandPrixResultsEditorState state) =>
               _onActionStatusChanged(
