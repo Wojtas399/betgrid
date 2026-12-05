@@ -16,10 +16,9 @@ class SignInCubit extends Cubit<SignInState> {
     await for (final authState in authState$) {
       emit(
         state.copyWith(
-          status:
-              authState is AuthStateUserIsSignedIn
-                  ? SignInStateStatus.userIsAlreadySignedIn
-                  : SignInStateStatus.completed,
+          status: authState is AuthStateUserIsSignedIn
+              ? SignInStateStatus.userIsAlreadySignedIn
+              : SignInStateStatus.completed,
         ),
       );
     }
@@ -27,6 +26,10 @@ class SignInCubit extends Cubit<SignInState> {
 
   Future<void> signInWithGoogle() async {
     emit(state.copyWith(status: SignInStateStatus.loading));
-    await _authRepository.signInWithGoogle();
+    try {
+      await _authRepository.signInWithGoogle();
+    } catch (_) {
+      emit(state.copyWith(status: SignInStateStatus.failure));
+    }
   }
 }

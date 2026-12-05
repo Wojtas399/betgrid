@@ -217,6 +217,10 @@ class StrPl extends Str {
   String get signInScreenSignInButtonLabel => 'Zaloguj';
 
   @override
+  String get signInScreenSignInFailure =>
+      'Nie udało się zalogować. Spróbuj ponownie.';
+
+  @override
   String get statsScreenTitle => 'Statystyki';
 
   @override

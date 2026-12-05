@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../dependency_injection.dart';
 import '../../config/router/app_router.dart';
+import '../../service/dialog_service.dart';
 import 'cubit/sign_in_cubit.dart';
 import 'cubit/sign_in_state.dart';
 import 'sign_in_body.dart';
@@ -22,20 +23,23 @@ class SignInScreen extends StatelessWidget {
 class _Content extends StatelessWidget {
   const _Content();
 
-  void _onAuthStateChanged(bool isUserAlreadySignedIn, BuildContext context) {
-    if (isUserAlreadySignedIn) {
-      context.replaceRoute(const HomeRoute());
+  void _onStatusChanged(BuildContext context, SignInState state) {
+    switch (state.status) {
+      case SignInStateStatus.userIsAlreadySignedIn:
+        context.replaceRoute(const HomeRoute());
+      case SignInStateStatus.failure:
+        getIt<DialogService>().showSnackbarMessage(
+          'Nie udało się zalogować. Spróbuj ponownie.',
+        );
+      case SignInStateStatus.loading || SignInStateStatus.completed:
+        break;
     }
   }
 
   @override
   Widget build(BuildContext context) => BlocListener<SignInCubit, SignInState>(
-    listenWhen:
-        (prevState, currState) =>
-            prevState.isUserAlreadySignedIn != currState.isUserAlreadySignedIn,
-    listener:
-        (_, SignInState state) =>
-            _onAuthStateChanged(state.isUserAlreadySignedIn, context),
+    listenWhen: (prevState, currState) => prevState.status != currState.status,
+    listener: _onStatusChanged,
     child: Scaffold(
       appBar: AppBar(title: const Text('Zaloguj się')),
       body: const SignInBody(),

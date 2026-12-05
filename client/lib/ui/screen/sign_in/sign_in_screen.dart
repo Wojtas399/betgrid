@@ -5,6 +5,8 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 import '../../../dependency_injection.dart';
 import '../../config/router/app_router.dart';
+import '../../extensions/build_context_extensions.dart';
+import '../../service/dialog_service.dart';
 import 'component/sign_in_content.dart';
 import 'cubit/sign_in_cubit.dart';
 import 'cubit/sign_in_state.dart';
@@ -28,6 +30,10 @@ class _AuthStateListener extends StatelessWidget {
   void _onAuthStateChanged(BuildContext context, SignInState state) {
     if (state is SignInStateUserIsAlreadySignedIn) {
       context.replaceRoute(const HomeRoute());
+    } else if (state is SignInStateFailure) {
+      getIt<DialogService>().showSnackbarMessage(
+        context.str.signInScreenSignInFailure,
+      );
     } else {
       FlutterNativeSplash.remove();
     }

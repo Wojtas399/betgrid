@@ -471,6 +471,12 @@ abstract class Str {
   /// **'Zaloguj'**
   String get signInScreenSignInButtonLabel;
 
+  /// No description provided for @signInScreenSignInFailure.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się zalogować. Spróbuj ponownie.'**
+  String get signInScreenSignInFailure;
+
   /// No description provided for @statsScreenTitle.
   ///
   /// In pl, this message translates to:
