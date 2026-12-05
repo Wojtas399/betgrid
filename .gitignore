@@ -43,8 +43,6 @@ app.*.map.json
 /android/app/release
 
 # IOS related
-Debug.xcconfig
-Release.xcconfig
 Keys*.xcconfig
 Runner *
 
